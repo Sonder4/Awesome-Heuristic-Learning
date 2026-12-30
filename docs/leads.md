@@ -1,13 +1,12 @@
 # Demos awaiting a repository match
 
-[Home](../README.md) · [中文](leads.zh-CN.md) · [GitHub index](projects.md) · [X](posts.md) · [Papers](papers.md) · [Review method](METHOD.md)
+[Home](../README.md) · [中文](leads.zh-CN.md) · [GitHub index](projects.md) · [X](posts.md) · [Papers](papers.md) · [Classification](TAXONOMY.md) · [Review method](METHOD.md)
 
 Grouped by topic and author, these 27 threads and author groups point to demonstrations, tests or tentative leads. A post may include source text even if a repository was not located. Related replies appear next to it.
 
 These are a subset of the X index. They do not add to the repository or post totals. Use [the contribution guide](../CONTRIBUTING.md) to suggest a matching source.
 
 ## Dual-arm manipulation and the five-task challenge
-
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@cheng_zhenglin](https://x.com/cheng_zhenglin/status/2137841881212150237) | JEPA compact policy | Cheng reports five simulated tasks in 999 bytes and a separate distribution-shift check. | [Caveat](https://x.com/cheng_zhenglin/status/2137875146916655169) |
@@ -18,7 +17,6 @@ These are a subset of the X index. They do not add to the repository or post tot
 | [@mylanyuer](https://x.com/mylanyuer/status/2138126863172247586) | Neon MuJoCo replication | A five-task Python controller reportedly passed 993 of 1,000 trials on fresh seeds. | — |
 
 ## Robot programs, simulation and real hardware
-
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@IanZhao0511](https://x.com/IanZhao0511/status/2138003573979971922) | Peg insertion (unconfirmed) | A reply describes a simulated small-clearance test without a public protocol or trial count. | — |
@@ -26,7 +24,6 @@ These are a subset of the X index. They do not add to the repository or post tot
 | [@MayonakaVending](https://x.com/MayonakaVending/status/2138118463508168751) | Washer demo (unconfirmed) | A related physical demo handles a small thin washer. The reply does not establish how the controller was generated. | — |
 
 ## Dexterous hands, locomotion and control
-
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@MingshuoCai](https://x.com/MingshuoCai/status/2137474439961079872) | Traffic light control | A short rule cut simulated waiting versus the starting policy but barely beat a tuned timer across 25 intersections. | — |
@@ -34,7 +31,6 @@ These are a subset of the X index. They do not add to the repository or post tot
 | [@lengtx20](https://x.com/lengtx20/status/2138098344660754743) | Physical cube reorientation | The team reports target-conditioned real-world cube rotation and discusses perturbations and deployment size. | [Method](https://x.com/lengtx20/status/2138098347760115882) · [Caveat](https://x.com/lengtx20/status/2138098349299384686) |
 
 ## Vision, generation and graphics
-
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@DmitryRybin1](https://x.com/DmitryRybin1/status/2136751578006909082) | CIFAR-100 program size | Rybin discusses minimizing program length for image classification. | — |
@@ -42,19 +38,16 @@ These are a subset of the X index. They do not add to the repository or post tot
 | [@leo_chenghui](https://x.com/leo_chenghui/status/2138029247583473830) | Voxel and point tasks | A coding agent builds rules for view synthesis and 3D classification. Inputs differ from some comparisons. | [Method](https://x.com/leo_chenghui/status/2138071857920352545) |
 
 ## Language, audio and document processing
-
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@LotusDecoder](https://x.com/LotusDecoder/status/2137430681869492327) | Speech Commands | The authors test a small Python and NumPy spoken-command classifier on a single CPU core. | [Results](https://x.com/LotusDecoder/status/2137430865584238683) · [Method](https://x.com/LotusDecoder/status/2137434392440287653) · [Caveat](https://x.com/LotusDecoder/status/2137434448136430075) · [Method](https://x.com/LotusDecoder/status/2137434551811015070) |
 
 ## Science, tabular prediction and optimization
-
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@yibo_02](https://x.com/yibo_02/status/2137397448003690606) | Compact protein model | An author presents a short biological prediction program and cites the two earlier challenges. | — |
 
-## Adjacent work on compact programs
-
+## Compact programs and derivatives
 | Original | Project | Evidence | Other posts |
 | --- | --- | --- | --- |
 | [@SolsticeEm73365](https://x.com/SolsticeEm73365/status/2137307196853739661) | MNIST 147 bytes | A reply gives a shorter NumPy classifier and reports 95.26 percent test accuracy. | [Results](https://x.com/SolsticeEm73365/status/2137352725448818863) · [Results](https://x.com/SolsticeEm73365/status/2137418730401599770) · [Demo](https://x.com/SolsticeEm73365/status/2137422133123063925) · [Method](https://x.com/SolsticeEm73365/status/2137431230404755893) · [Method](https://x.com/SolsticeEm73365/status/2137521440400249322) |

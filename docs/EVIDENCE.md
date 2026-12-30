@@ -28,7 +28,7 @@ These are **independent counts from published files**. The upstream authors ran 
 | [ARISE](https://github.com/YolandaXZhu/ARISE-harness/tree/e339d7017951f79d4791a711f29cad19252d5ab1/programs) | 26,818 / 27,000 (99.33%) | 54 task-specific programs × 500 simulation episodes. 24 programs passed all 500. The score does not describe one universal policy. |
 | [PiPER Heuristics](https://github.com/LIHUA919/piper-heuristics/tree/ef6c4ae88a89514ee3686ba79dee8634691d3392/evidence/holdout-fresh) | 2,500 / 2,500 | Five tasks × 500. The controller reads simulator state. No conclusion about a vision-only system follows. |
 | [2265](https://github.com/brian-muen/2265/blob/b1e4271737ced929d0bee74a064f362596ab4372/benchmark/results/confirm.json) | 3,498 / 3,500 | Five sets of 700. One failure in disturbed letters and one in earbud insertion. Wider object rotations were discussed [separately](https://x.com/brianmuen/status/2138197753528254863). |
-| [RoboDojo HL](https://github.com/tonyzhu163/robodojo-hl/tree/7a35322f2884124e7aa619f791bb04068c12124c/benchmark/wave) | 65 / 126 development, 47 / 126 validation | Recounted all development outcomes and checked 42 file digests. The [validation file](https://github.com/tonyzhu163/robodojo-hl/blob/7a35322f2884124e7aa619f791bb04068c12124c/benchmark/wave/validation-prefix.json) gives an aggregate for the same policy identifier. Only three episodes per task per split. |
+| [RoboDojo HL · historical](#robodojo) | 65 / 126 development, 47 / 126 validation | Recounted all development outcomes and checked 42 task file digests. The validation summary gives an aggregate for the same policy identifier. Only three episodes per task per split. |
 
 <a id="pen"></a>
 
@@ -47,16 +47,24 @@ The discovery and confirmation seed sets are disjoint. The two sensitivity rows 
 
 **The same edit can lose cases.** On the 64 new drops at 1.00 N·m, smoothing recovered 48 failures and lost no previous successes. In the [separate tap condition](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/disturbance_bank.jsonl), it recovered one case and lost four, moving from 59/64 to 56/64. This small difference warrants further testing. It does not establish that smoothing generally hurts.
 
+<a id="robodojo"></a>
+
+## Availability of RoboDojo HL · 历史数据
+
+On 30 December 2026 UTC, GitHub returned 404 for `tonyzhu163/robodojo-hl` and its numeric repository ID. The reason is unknown. We retained the original [44 manifest entries](../data/checks.csv) from `7a35322f2884124e7aa619f791bb04068c12124c`. The cached data passed the original size, hash and result checks. This index does not redistribute the upstream files. A complete cache remains necessary to reproduce that row while the source is unavailable.
+
+2026 年 12 月 30 日 UTC 复查时，原地址及仓库编号均返回 404，原因未确认。保留了原提交对应的 44 条文件路径、大小与摘要。已有缓存可复核，本索引不分发上游原始文件。开发集结果逐任务重计，验证集只能核对汇总值。
+
 ## Run the checks
 
 Run these commands from the repository root with Python 3.10 or later. They use only the standard library.
 
 ```bash
-python3 scripts/recount.py
-python3 scripts/recount.py --offline
+python3 scripts/recount.py --public-only
+python3 scripts/recount.py --public-only --offline
 ```
 
-The first invocation fetches public data by commit and checks each file against the local size and SHA-256 manifest. The second uses cached bytes only. Identical files in different tasks can share one cached object. Recounting labels does not validate the simulator, test-set independence, byte accounting or the physical feasibility of the behavior.
+These commands check **83 file paths across six public sources**. The first fetches missing data by commit and checks size and SHA-256. The second uses cached bytes only. With a complete prior cache, `python3 scripts/recount.py --offline` also checks the historical group and covers all **127 paths across seven sources**. Identical files in different tasks can share one cached object. Recounting labels does not validate the simulator, test-set independence, byte accounting or the physical feasibility of the behavior.
 
 <a id="zh"></a>
 
@@ -72,4 +80,4 @@ The first invocation fetches public data by commit and checks each file against 
 
 **同一次改动也可能带来退步。** 在 1.00 N·m 的独立确认组中，平滑版挽回了 48 次失败，没有损失原本的成功。在另一组轻碰干扰中，它只挽回 1 次，却损失了 4 次，成绩从 59/64 变为 56/64。这个小样本差值不足以证明平滑普遍有害。
 
-在仓库根目录运行上面的命令即可复核。脚本只读取数据。日志自洽仍无法证明任务设计公平、测试集完全独立或结果可以迁移到真机。
+在仓库根目录执行 `python3 scripts/recount.py --public-only` 可下载并复核仍公开的 6 组、83 条文件路径。已有完整缓存时运行 `python3 scripts/recount.py --offline` 可复算全部 7 组、127 条路径，包括[RoboDojo HL 的历史记录](#robodojo)。脚本不执行上游代码。日志自洽仍无法证明任务设计公平、测试集完全独立或结果可以迁移到真机。

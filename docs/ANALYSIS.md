@@ -1,6 +1,6 @@
 # How to tell whether a program learned from feedback
 
-[中文](#zh) · [Project directory](../README.md#projects) · [Seven evidence checks](EVIDENCE.md) · [Data manifest](../data/checks.csv)
+[中文](#zh) · [Project directory](../README.md#projects) · [HL, RUA and RSI](TAXONOMY.md) · [Seven evidence checks](EVIDENCE.md) · [Data manifest](../data/checks.csv)
 
 **A successful program establishes what it can do. To learn whether feedback helped, compare how programs changed under the same budget.** That distinction matters when a coding agent writes a robot controller.
 
@@ -53,7 +53,7 @@ An advantage over independent search supports the value of iterative revision. T
 
 # 怎样判断程序是否从反馈中学到了东西
 
-[中文首页](../README.zh-CN.md) · [七组公开实验复算](EVIDENCE.md#zh) · [项目直达](../README.zh-CN.md#projects)
+[中文首页](../README.zh-CN.md) · [七组公开实验复算](EVIDENCE.md#zh) · [项目直达](../README.zh-CN.md#projects) · [HL、RUA 与 RSI](TAXONOMY.md#zh)
 
 **一份成功的程序能证明它在特定条件下有效。要证明反馈帮助了学习，还需要比较相同预算下，智能体读到不同反馈之后会改出什么程序。**
 

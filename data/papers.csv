@@ -1,27 +1,39 @@
-arxiv,title
-2601.03335,Digital Red Queen: Adversarial Program Evolution in Core War with LLMs
-2604.23472,Escher-Loop: Mutual Evolution by Closed-Loop Self-Referential Optimization
-2605.28882,GrowLoop: Self-Evolving Conversation Evaluation Seeded by Human
-2606.16337,Medical Heuristic Learning: An LLM-Driven Framework for Interpretable and Auditable Clinical Decision Rules
-2606.16458,RHO: Your Coding Agent is Secretly a Roboticist
-2606.19980,ENPIRE: Agentic Robot Policy Self-Improvement in the Real World
-2607.02440,EvoPolicyGym: Evaluating Autonomous Policy Evolution in Interactive Environments
-2607.05369,GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks
-2607.11565,Heuristic Learning for Active Flow Control Using Coding Agents
-2607.24300,Self-Authored Verification Is Unreliable in Heuristic Self-Improving Agents
-2608.09410,"Skills in Weights, Memory in Code: Hybrid Learning for Memory-Dependent Robot Manipulation"
-2609.16065,You Don't Need To Train: Agentic Heuristic Learning Studio for Executable Human Activity Recognition
-2609.19906,Learning and Transferring Closed-Loop Robot Software
-2610.12341,Can AI Agents Learn Their Way to the Top? Evaluating Heuristic Learning in a Long-Running Game Agent Competition
-2610.12369,Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement
-2611.09030,"A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics"
-2611.12177,Embodied First Exam
-2611.16867,ControlHarbor: A Benchmark for Control Design by Coding Agents
-2611.34778,Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
-2611.40331,Pixel Code Policy: Discovering Simple Visuomotor Programs from Demonstrations
-2612.01109,TouchMem: Improving Embodied Coding Agents with Tactile Memory
-2612.06252,Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates
-2612.08684,Co-Retargeting Body and Motion for Modular Robots from Cross-Morphology Demonstrations
-2612.11844,Coding2Anything: Code as an Interface for Generation
-2612.30258,Code as Policies via Geometry-Conditioned Evolution
-2612.37328,AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills
+arxiv,title,section
+2204.01691,"Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",history
+2209.07753,Code as Policies: Language Model Programs for Embodied Control,history
+2305.16291,Voyager: An Open-Ended Embodied Agent with Large Language Models,history
+2310.12931,Eureka: Human-Level Reward Design via Coding Large Language Models,neural
+2401.02051,Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model,history
+2601.03335,Digital Red Queen: Adversarial Program Evolution in Core War with LLMs,history
+2603.04466,Act-Observe-Rewrite: Multimodal Coding Agents as In-Context Policy Learners for Robot Manipulation,history
+2604.23472,Escher-Loop: Mutual Evolution by Closed-Loop Self-Referential Optimization,history
+2605.28882,GrowLoop: Self-Evolving Conversation Evaluation Seeded by Human,explicit
+2606.16337,Medical Heuristic Learning: An LLM-Driven Framework for Interpretable and Auditable Clinical Decision Rules,explicit
+2606.16458,RHO: Your Coding Agent is Secretly a Roboticist,related
+2606.19980,ENPIRE: Agentic Robot Policy Self-Improvement in the Real World,robotics
+2607.02440,EvoPolicyGym: Evaluating Autonomous Policy Evolution in Interactive Environments,evaluation
+2607.05369,GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks,robotics
+2607.11565,Heuristic Learning for Active Flow Control Using Coding Agents,explicit
+2607.24300,Self-Authored Verification Is Unreliable in Heuristic Self-Improving Agents,limits
+2608.09410,"Skills in Weights, Memory in Code: Hybrid Learning for Memory-Dependent Robot Manipulation",neural
+2609.16065,You Don't Need To Train: Agentic Heuristic Learning Studio for Executable Human Activity Recognition,explicit
+2609.19906,Learning and Transferring Closed-Loop Robot Software,robotics
+2610.12341,Can AI Agents Learn Their Way to the Top? Evaluating Heuristic Learning in a Long-Running Game Agent Competition,evaluation
+2610.12369,Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement,robotics
+2611.09030,"A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics",robotics
+2611.12177,Embodied First Exam,evaluation
+2611.16867,ControlHarbor: A Benchmark for Control Design by Coding Agents,evaluation
+2611.34778,Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents,robotics
+2611.39431,"RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",robotics
+2611.40331,Pixel Code Policy: Discovering Simple Visuomotor Programs from Demonstrations,robotics
+2612.01109,TouchMem: Improving Embodied Coding Agents with Tactile Memory,robotics
+2612.06021,Fast-RUA: Post-Training a Real-Time Robot-Use Agent,robotics
+2612.06252,Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates,neural
+2612.08684,Co-Retargeting Body and Motion for Modular Robots from Cross-Morphology Demonstrations,robotics
+2612.11844,Coding2Anything: Code as an Interface for Generation,related
+2612.25287,RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents,evaluation
+2612.29333,WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming,neural
+2612.30258,Code as Policies via Geometry-Conditioned Evolution,robotics
+2612.37328,AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills,robotics
+2612.37516,RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents,evaluation
+2612.43061,RUA-RSI: Robot-Use Agents That Build Worlds to Recursively Improve Themselves,robotics

@@ -153,7 +153,7 @@ def jepa_rounds(data):
     }
 
 
-def count(raw):
+def count(raw, *, public_only=False):
     def group(repo):
         return {p: d for (k, p), d in raw.items() if k == repo}
 
@@ -196,25 +196,26 @@ def count(raw):
     losses = sorted(row["task"] for row in episodes if not row["success"])
     result["2265"] = [len(episodes), sum(row["success"] for row in episodes), losses]
 
-    wave = group("tonyzhu163/robodojo-hl")
-    prefix = "benchmark/wave/"
-    val = json.loads(wave[prefix + "validation-prefix.json"])
-    dev = json.loads(wave[prefix + "development/panel.json"])
-    tasks, successes = set(), []
-    for part in dev:
-        require(part["policy"] == val["policy"], "Mismatched policy identifier")
-        require(part["seed"] == 0 and val["seed"] == 1, "Changed split")
-        for task in part["tasks"]:
-            name = task["task"]
-            require(name not in tasks, "Duplicate task " + name)
-            tasks.add(name)
-            content = wave[prefix + f"development/{name}.json"]
-            require(hashlib.sha256(content).hexdigest() == task["result_sha256"], name)
-            details = json.loads(content)["details"]
-            require(len(details) == 3, name)
-            successes.extend(trial["success"] for trial in details.values())
-    result["robodojo"] = [len(tasks), len(successes), sum(successes),
-                          val["all_tasks"]["episodes"], val["all_tasks"]["successes"]]
+    if not public_only:
+        wave = group("tonyzhu163/robodojo-hl")
+        prefix = "benchmark/wave/"
+        val = json.loads(wave[prefix + "validation-prefix.json"])
+        dev = json.loads(wave[prefix + "development/panel.json"])
+        tasks, successes = set(), []
+        for part in dev:
+            require(part["policy"] == val["policy"], "Mismatched policy identifier")
+            require(part["seed"] == 0 and val["seed"] == 1, "Changed split")
+            for task in part["tasks"]:
+                name = task["task"]
+                require(name not in tasks, "Duplicate task " + name)
+                tasks.add(name)
+                content = wave[prefix + f"development/{name}.json"]
+                require(hashlib.sha256(content).hexdigest() == task["result_sha256"], name)
+                details = json.loads(content)["details"]
+                require(len(details) == 3, name)
+                successes.extend(trial["success"] for trial in details.values())
+        result["robodojo"] = [len(tasks), len(successes), sum(successes),
+                              val["all_tasks"]["episodes"], val["all_tasks"]["successes"]]
 
     pen = group("Chrisbryan17/pen-spin-robustness-evaluation")
     modes = ("baseline", "ramp_4", "feedback_0.15")
@@ -271,17 +272,29 @@ EXPECTED = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Only use the local cache")
+    parser.add_argument("--public-only", action="store_true",
+                        help="Check the six public groups, excluding the unavailable RoboDojo HL source")
     args = parser.parse_args()
     if not args.offline:
         CACHE.mkdir(parents=True, exist_ok=True)
     with (ROOT / "data/checks.csv").open(encoding="utf-8", newline="") as file:
         records = list(csv.DictReader(file))
+    expected = EXPECTED.copy()
+    historical = [r for r in records if r["repo"] == "tonyzhu163/robodojo-hl"]
+    require(len(historical) == 44, "Changed historical manifest")
+    if args.public_only:
+        records = [r for r in records if r["repo"] != "tonyzhu163/robodojo-hl"]
+        expected.pop("robodojo")
+        print(f"Public subset — skipping {len(historical)} unavailable RoboDojo HL paths.")
+    elif any(not (CACHE / r["sha256"]).is_file() for r in historical):
+        parser.error("RoboDojo HL was unavailable at review. Use --public-only for the six accessible groups "
+                     "or supply the complete previously downloaded cache for all seven.")
     with ThreadPoolExecutor(max_workers=3) as pool:
         raw = dict(pool.map(lambda row: fetch(row, args.offline), records))
     require(len(raw) == len(records), "Duplicate manifest entry")
-    values = count(raw)
+    values = count(raw, public_only=args.public_only)
     print(json.dumps(values, indent=2))
-    require(values == EXPECTED, "Counts differ from the documented snapshot")
+    require(values == expected, "Counts differ from the documented snapshot")
     print(f"OK — verified {len(raw)} pinned data files. No simulations run.")
 
 

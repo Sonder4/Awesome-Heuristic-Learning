@@ -1,13 +1,12 @@
 # 待匹配仓库的演示与实验
 
-[首页](../README.zh-CN.md) · [English](leads.md) · [GitHub 目录](projects.zh-CN.md) · [X](posts.zh-CN.md) · [论文](papers.zh-CN.md) · [筛选方法](METHOD.md)
+[首页](../README.zh-CN.md) · [English](leads.md) · [GitHub 目录](projects.zh-CN.md) · [X](posts.zh-CN.md) · [论文](papers.zh-CN.md) · [分类判据](TAXONOMY.md#zh) · [筛选方法](METHOD.md#zh)
 
 按主题和账号汇总为 27 组，含演示、测试及尚待确认的线索。有些原帖直接给出程序片段。未匹配到仓库不代表作者没有公开代码，相关回复一并列出。
 
 这些条目取自 X 索引，不计入额外仓库或帖子。发现对应的一手仓库时，欢迎[补充链接](../CONTRIBUTING.md)。
 
 ## 双臂操作与五任务挑战
-
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@cheng_zhenglin](https://x.com/cheng_zhenglin/status/2137841881212150237) | JEPA compact policy | 作者展示含聚类逻辑的 999 字节程序，并提到分布偏移测试。 | [限制](https://x.com/cheng_zhenglin/status/2137875146916655169) |
@@ -18,7 +17,6 @@
 | [@mylanyuer](https://x.com/mylanyuer/status/2138126863172247586) | Neon MuJoCo replication | 作者报告自建 MuJoCo 五任务程序在新种子上通过 993/1,000 次。 | — |
 
 ## 机器人程序、仿真与真机
-
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@IanZhao0511](https://x.com/IanZhao0511/status/2138003573979971922) | Peg insertion（线索） | 回复提及仿真小间隙插入实验，未给出协议或试验分母。 | — |
@@ -26,7 +24,6 @@
 | [@MayonakaVending](https://x.com/MayonakaVending/status/2138118463508168751) | Washer demo（线索） | 实物薄垫圈操作演示，未能确认控制器是否由智能体迭代生成。 | — |
 
 ## 灵巧手、步态与运动控制
-
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@MingshuoCai](https://x.com/MingshuoCai/status/2137474439961079872) | Traffic light control | 交通灯仿真中，短规则优于初始方案，但和调过的定时器差距很小。 | — |
@@ -34,7 +31,6 @@
 | [@lengtx20](https://x.com/lengtx20/status/2138098344660754743) | Physical cube reorientation | 实机方块重定向演示，输入当前和目标朝向，讨论扰动。 | [方法](https://x.com/lengtx20/status/2138098347760115882) · [限制](https://x.com/lengtx20/status/2138098349299384686) |
 
 ## 视觉、生成与图形学
-
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@DmitryRybin1](https://x.com/DmitryRybin1/status/2136751578006909082) | CIFAR-100 program size | 讨论用更短的 Python 程序完成 CIFAR-100 图像分类。 | — |
@@ -42,19 +38,16 @@
 | [@leo_chenghui](https://x.com/leo_chenghui/status/2138029247583473830) | Voxel and point tasks | 智能体编写新视角合成和三维分类规则，注意比较中的输入差异。 | [方法](https://x.com/leo_chenghui/status/2138071857920352545) |
 
 ## 语言、音频与文档处理
-
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@LotusDecoder](https://x.com/LotusDecoder/status/2137430681869492327) | Speech Commands | 展示基于 NumPy 的小型语音指令分类器。 | [结果](https://x.com/LotusDecoder/status/2137430865584238683) · [方法](https://x.com/LotusDecoder/status/2137434392440287653) · [限制](https://x.com/LotusDecoder/status/2137434448136430075) · [方法](https://x.com/LotusDecoder/status/2137434551811015070) |
 
 ## 科学计算、表格预测与优化
-
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@yibo_02](https://x.com/yibo_02/status/2137397448003690606) | Compact protein model | 作者展示紧凑生物预测程序并提及两项早期挑战。 | — |
 
-## 附录 · 短程序及其衍生实现
-
+## 短程序及其衍生实现
 | 原帖 | 项目 | 已有证据 | 同主题补充 |
 | --- | --- | --- | --- |
 | [@SolsticeEm73365](https://x.com/SolsticeEm73365/status/2137307196853739661) | MNIST 147 bytes | 发布一版更短的 NumPy 手写数字分类器。 | [结果](https://x.com/SolsticeEm73365/status/2137352725448818863) · [结果](https://x.com/SolsticeEm73365/status/2137418730401599770) · [展示](https://x.com/SolsticeEm73365/status/2137422133123063925) · [方法](https://x.com/SolsticeEm73365/status/2137431230404755893) · [方法](https://x.com/SolsticeEm73365/status/2137521440400249322) |
