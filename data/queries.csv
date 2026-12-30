@@ -1,0 +1,115 @@
+type,query,search_total,unique_repositories,utc
+repositories,"""heuristic learning"" in:name,description,readme",351,351,2026-12-30T11:30:59Z
+repositories,"""启发式学习"" in:name,description,readme",60,60,2026-12-30T11:31:04Z
+repositories,"""beating neural nets"" in:name,description,readme",54,54,2026-12-30T11:31:08Z
+repositories,"""Trinkle23897"" in:description,readme created:>=2026-04-15",43,43,2026-12-30T11:31:11Z
+repositories,"""Jiayi Weng"" in:name,description,readme created:>=2026-04-15",89,89,2026-12-30T11:31:17Z
+repositories,"""learning-beyond-gradients"" in:readme",57,57,2026-12-30T11:31:21Z
+repositories,"""beating-neural-nets"" in:readme",54,54,2026-12-30T11:31:25Z
+repositories,"""solved-jepa"" in:readme",45,45,2026-12-30T11:31:29Z
+repositories,"""without neural nets"" in:name,description,readme created:>=2026-12-20",7,7,2026-12-30T11:31:31Z
+repositories,heuristic-learning in:name,105,105,2026-12-30T11:31:39Z
+repositories,topic:heuristic-learning,16,16,2026-12-30T11:31:42Z
+repositories,"""heuristic-learning"" in:readme created:>=2026-04-15",215,215,2026-12-30T11:31:53Z
+repositories,"""heuristic system"" in:readme created:>=2026-12-23",4,4,2026-12-30T11:31:56Z
+repositories,"JEPA in:name,description created:>=2026-12-23",224,224,2026-12-30T11:32:08Z
+repositories,"""不用神经网络"" in:readme created:>=2026-12-23",3,3,2026-12-30T11:32:11Z
+repositories,"""zero neural"" in:name,description,readme created:>=2026-12-23",55,55,2026-12-30T11:32:15Z
+code,"""Trinkle23897/beating-neural-nets"" in:file extension:md",53,20,2026-12-30T11:32:26Z
+code,"""Trinkle23897/learning-beyond-gradients"" in:file extension:md",63,27,2026-12-30T11:32:34Z
+repositories,"""heuristic learning"" in:readme fork:only",414,414,2026-12-30T11:32:40Z
+code,"""beating neural nets with code"" in:file extension:md",100,60,2026-12-30T11:32:49Z
+code,"""Heuristic Learning (HL)"" in:file extension:md",47,32,2026-12-30T11:32:57Z
+repositories,"HL in:name,description created:>=2026-12-23",572,572,2026-12-30T11:33:10Z
+repositories,"""MuJoCo"" ""HL"" in:readme created:>=2026-12-22",21,21,2026-12-30T11:33:13Z
+code,"""Jiayi Weng"" ""heuristic"" in:file extension:md",276,134,2026-12-30T11:33:20Z
+repositories,"""no neural networks"" in:readme created:>=2026-12-24",149,149,2026-12-30T11:33:21Z
+repositories,"""ヒューリスティック学習"" in:readme",4,4,2026-12-30T11:33:24Z
+repositories,"""啟發式學習"" in:readme",6,6,2026-12-30T11:33:27Z
+code,"""启发式学习"" ""HL"" in:file extension:md",88,70,2026-12-30T11:33:28Z
+repositories,"""翁家羿"" in:readme",0,0,2026-12-30T11:33:29Z
+repositories,"""HeuristicLearning"" in:name,description,readme",4,4,2026-12-30T11:33:32Z
+repositories,"""heuristic policy"" ""agent"" in:readme created:>=2026-12-23",11,11,2026-12-30T11:33:35Z
+code,"""Trinkle23897"" in:file language:Python",79,41,2026-12-30T11:33:36Z
+repositories,"""no neural"" ""MuJoCo"" in:readme created:>=2026-12-23",17,17,2026-12-30T11:33:38Z
+code,"""heuristic learning"" ""MuJoCo"" in:file extension:md",125,69,2026-12-30T11:33:56Z
+code,"""2137789994047852852"" in:file",26,9,2026-12-30T11:34:04Z
+repositories,"""翁家翌"" in:readme",33,33,2026-12-30T11:34:11Z
+repositories,"""Heuristic-Learning"" in:description,name created:>=2026-04-15",74,74,2026-12-30T11:34:16Z
+repositories,"""heuristic learning"" in:readme created:>=2026-12-27",52,52,2026-12-30T11:34:20Z
+code,"""Heuristic Learning"" ""agent"" filename:README.md",108,79,2026-12-30T11:34:23Z
+repositories,"""INTACT-Zero"" ""bytes"" in:readme",113,113,2026-12-30T11:34:27Z
+repositories,"""solved JEPA"" ""byte"" in:readme",9,9,2026-12-30T11:34:30Z
+repositories,"""MuJoCo"" ""byte"" ""policy"" in:readme created:>=2026-12-24",63,63,2026-12-30T11:34:34Z
+repositories,"""PiPER"" ""heuristic"" in:readme created:>=2026-12-24",40,40,2026-12-30T11:34:38Z
+repositories,"""pen spinning"" in:name,description,readme created:>=2026-12-26",22,22,2026-12-30T11:34:41Z
+code,"""Trinkle23897"" ""heuristic"" in:file extension:md",220,111,2026-12-30T11:34:46Z
+repositories,"""neural nets"" in:readme created:>=2026-12-26",95,95,2026-12-30T11:34:46Z
+repositories,"""MNIST"" ""bytes"" in:readme created:>=2026-12-26",132,132,2026-12-30T11:34:53Z
+code,"""Beating Neural Nets"" in:file extension:html",41,30,2026-12-30T11:34:54Z
+repositories,"""无神经网络"" in:readme created:>=2026-12-23",7,7,2026-12-30T11:34:56Z
+repositories,"""heuristic system"" ""coding agent"" in:readme",17,17,2026-12-30T11:34:59Z
+repositories,"""heuristic systems"" ""HL"" in:readme",11,11,2026-12-30T11:35:02Z
+repositories,"""code as policy"" ""agent"" in:readme created:>=2026-04-15",412,412,2026-12-30T11:35:26Z
+repositories,"""weng"" ""mujoco"" in:readme created:>=2026-12-25",22,22,2026-12-30T11:35:29Z
+repositories,"""超越梯度"" in:readme",2,2,2026-12-30T11:35:32Z
+repositories,"""Miles Cranmer"" in:readme created:>=2026-12-26",57,57,2026-12-30T11:35:35Z
+repositories,"""MilesCranmer"" in:readme created:>=2026-12-26",10,10,2026-12-30T11:35:38Z
+repositories,"""no neural net"" ""bytes"" in:readme created:>=2026-12-24",4,4,2026-12-30T11:35:41Z
+repositories,"""byte"" ""classifier"" ""trained"" in:readme created:>=2026-12-26",652,652,2026-12-30T11:36:11Z
+repositories,"""coding agent"" ""policy"" ""MuJoCo"" in:readme created:>=2026-04-16",674,673,2026-12-30T11:36:45Z
+repositories,"""LBG"" ""heuristic"" in:readme created:>=2026-04-16",13,13,2026-12-30T11:36:48Z
+repositories,"""2137792253796175998"" in:readme",0,0,2026-12-30T11:36:51Z
+repositories,"""2137579905693135005"" in:readme",0,0,2026-12-30T11:36:53Z
+repositories,"""Heuristic learning"" in:description,readme created:2026-05-01..2026-11-30",148,148,2026-12-30T11:37:01Z
+repositories,"""heuristic learning"" in:name,description,readme pushed:>=2026-12-30",46,46,2026-12-30T11:46:29Z
+repositories,"""learning beyond gradients"" in:description,name,readme",58,58,2026-12-30T11:46:33Z
+repositories,"""beating neural networks with code"" in:readme",0,0,2026-12-30T11:46:35Z
+repositories,"""heuristic learning"" ""Jiayi"" in:readme",53,53,2026-12-30T11:46:39Z
+repositories,"""Heuristic-Learning"" in:readme language:Chinese",325,325,2026-12-30T11:46:55Z
+repositories,"""hl"" ""coding agent"" in:readme created:>=2026-04-19",819,818,2026-12-30T11:47:41Z
+repositories,"""coding agents"" ""heuristics"" in:readme created:>=2026-12-26",158,158,2026-12-30T11:47:50Z
+repositories,"""Trinkle"" ""HL"" in:readme",2,2,2026-12-30T11:47:52Z
+repositories,"""code-only-as-policy"" in:readme",6,6,2026-12-30T11:47:55Z
+repositories,"""heuristic learning"" ""agents"" in:readme",167,167,2026-12-30T11:48:04Z
+repositories,"""heuristic learning"" ""code"" in:readme",224,224,2026-12-30T11:48:15Z
+repositories,"""Heuristic Learning"" ""Weng"" in:readme",61,61,2026-12-30T11:48:19Z
+repositories,"""Astra"" ""MuJoCo"" ""byte"" in:readme",105,105,2026-12-30T11:48:26Z
+repositories,"""heuristic learning"" in:description",67,67,2026-12-30T11:48:30Z
+repositories,"""Heuristic Learning"" ""learning beyond"" in:readme",38,38,2026-12-30T11:48:34Z
+repositories,"""HL"" ""Trinkle"" in:name,description,readme",2,2,2026-12-30T11:48:36Z
+repositories,"""Heuristic Learning"" ""GPT"" in:readme",49,49,2026-12-30T11:48:40Z
+repositories,"""Heuristic Learning"" ""Piper"" in:readme",12,12,2026-12-30T11:48:43Z
+repositories,"""heuristic learning"" ""heuristic system"" in:readme",17,17,2026-12-30T11:48:46Z
+repositories,"""Heuristic Learning"" ""Codex"" in:readme",48,48,2026-12-30T11:48:50Z
+repositories,"""heuristic learning"" ""coding"" in:readme",224,224,2026-12-30T11:49:02Z
+repositories,"""HL"" ""heuristic"" ""learning"" in:readme created:>=2026-12-24",28,28,2026-12-30T11:49:05Z
+repositories,"""Jiayi"" ""policy"" in:readme created:>=2026-12-25",37,37,2026-12-30T11:49:09Z
+repositories,"""Trinkle23897"" in:readme created:>=2026-12-27",13,13,2026-12-30T11:49:11Z
+repositories,"""without-neural-nets"" in:name",6,6,2026-12-30T11:49:14Z
+repositories,"""programmatic"" ""coding agents"" ""MuJoCo"" in:readme",187,187,2026-12-30T11:49:24Z
+repositories,"""HL"" ""启发式"" in:readme created:>=2026-04-15",84,84,2026-12-30T11:49:29Z
+repositories,"ControlHarbor in:name,description",1,1,2026-12-30T12:02:25Z
+repositories,"""HYMES"" ""robot"" in:name,description,readme",10,10,2026-12-30T12:02:28Z
+repositories,"""self-authored verification"" in:name,description,readme",23,23,2026-12-30T12:02:32Z
+repositories,"""Learning and Transferring Closed-Loop Robot Software"" in:name,description,readme",8,8,2026-12-30T12:02:34Z
+repositories,"""Geometry-Conditioned Evolution"" in:name,description,readme",3,3,2026-12-30T12:02:37Z
+repositories,"""heuristic"" ""agent"" ""robot policy"" in:description,name created:>=2026-04-15",0,0,2026-12-30T12:02:40Z
+repositories,"""HL"" ""Trinkle23897"" in:readme",15,15,2026-12-30T12:02:43Z
+repositories,"""Dex5-S"" ""heuristic"" in:readme",3,3,2026-12-30T12:02:45Z
+repositories,"""启发式"" ""翁家翌"" in:readme",3,3,2026-12-30T12:02:48Z
+repositories,"""HL"" ""Astra"" ""MuJoCo"" in:readme created:>=2026-12-24",4,4,2026-12-30T12:02:51Z
+repositories,"""Learning Beyond Gradients"" ""game"" in:description,readme",20,20,2026-12-30T12:02:54Z
+repositories,"""Heuristic Learning"" ""MuJoCo"" in:readme",37,37,2026-12-30T12:02:57Z
+repositories,"""Heuristic Learning"" ""policy"" in:readme",140,140,2026-12-30T12:03:06Z
+repositories,"""Heuristic Learning"" in:name,description,readme created:>=2026-12-30",22,22,2026-12-30T12:03:09Z
+repositories,"""小指"" ""HL"" in:readme created:>=2026-12-25",0,0,2026-12-30T12:03:11Z
+repositories,"""solved jepa"" ""HL"" in:readme",3,3,2026-12-30T12:03:14Z
+repositories,"""HL"" ""RUA"" in:readme created:>=2026-12-24",1,1,2026-12-30T12:03:17Z
+repositories,"""heuristic-learning"" in:description,name,readme created:2026-04-01..2026-06-30",72,72,2026-12-30T12:03:21Z
+repositories,"""heuristic learning"" in:readme created:2026-07-01..2026-12-23",92,92,2026-12-30T12:03:27Z
+repositories,"""Heuristic Learning"" in:name,description,readme created:2026-12-24..2026-12-29",45,45,2026-12-30T12:03:31Z
+repositories,"""HL"" ""coding agent"" in:readme created:2026-04-19..2026-10-30",488,487,2026-12-30T12:03:54Z
+repositories,"""HL"" ""coding agent"" in:readme created:>=2026-10-31",331,331,2026-12-30T12:04:09Z
+repositories,"""coding agent"" ""policy"" ""MuJoCo"" in:readme created:2026-04-16..2026-10-31",394,393,2026-12-30T12:04:29Z
+repositories,"""coding agent"" ""policy"" ""MuJoCo"" in:readme created:>=2026-11-01",281,281,2026-12-30T12:04:43Z

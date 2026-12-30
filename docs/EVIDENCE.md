@@ -1,0 +1,54 @@
+# Recounting published trials · 公开实验复算
+
+[Home](../README.md) · [中文](#zh) · [107-file manifest](../data/checks.csv) · [Recount script](../scripts/recount.py) · [Five-task challenge](CHALLENGE.md)
+
+These are **independent counts from published files**. The upstream authors ran the experiments. This review checks the recorded outcomes, matching keys and denominators without running their programs. The six experiments differ in their tasks, simulators and observations.
+
+<a id="wuji"></a>
+
+## What changed on identical starts?
+
+**Table 1.** Paired simulation records. A recovery is a failure of the first program and a success of the second on the same recorded start. A regression is the reverse.
+
+| Program change | Matched starts | First | Second | Recoveries | Regressions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Wuji Hand, Clock → Pinky](https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/results/baoding/trials.csv) | 512 | 489 | 505 | 16 | 0 |
+| [JEPA-HL](https://github.com/HHFBM/jepa-hl/tree/090defc19af493f9e28f71e0b68d6b7ea2cd863d/heldout), unchanged gain | 100 | 100 | 100 | 0 | 0 |
+| JEPA-HL, shifted gain | 400 | 187 | 400 | 213 | 0 |
+
+- **Wuji Hand.** Matched seed, offsets, yaw, spacing, friction and mass. Seven trials failed with both programs. The two versions differ in their use of finger feedback. This comparison concerns those starts in MuJoCo.
+- **JEPA-HL.** Joined task and seed, then checked identical raw starts and camera gains. Both programs were evaluated on only 500 common trials. The 5,000 final rows contain 4,000 distinct recorded starting vectors. The changes include both color normalization and retry behavior. Their individual effects are unresolved.
+
+## What does each headline count?
+
+**Table 2.** Counts and evaluation boundaries in four other releases. These rows do not share a test set.
+
+| Evidence | Count from the files | What the number measures |
+| --- | --- | --- |
+| [ARISE](https://github.com/YolandaXZhu/ARISE-harness/tree/e339d7017951f79d4791a711f29cad19252d5ab1/programs) | 26,818 / 27,000 (99.33%) | 54 task-specific programs × 500 simulation episodes. 24 programs passed all 500. The score does not describe one universal policy. |
+| [PiPER Heuristics](https://github.com/LIHUA919/piper-heuristics/tree/ef6c4ae88a89514ee3686ba79dee8634691d3392/evidence/holdout-fresh) | 2,500 / 2,500 | Five tasks × 500. The controller reads simulator state. No conclusion about a vision-only system follows. |
+| [2265](https://github.com/brian-muen/2265/blob/b1e4271737ced929d0bee74a064f362596ab4372/benchmark/results/confirm.json) | 3,498 / 3,500 | Five sets of 700. One failure in disturbed letters and one in earbud insertion. Wider object rotations were discussed [separately](https://x.com/brianmuen/status/2138197753528254863). |
+| [RoboDojo HL](https://github.com/tonyzhu163/robodojo-hl/tree/7a35322f2884124e7aa619f791bb04068c12124c/benchmark/wave) | 65 / 126 development, 47 / 126 validation | Recounted all development outcomes and checked 42 file digests. The [validation file](https://github.com/tonyzhu163/robodojo-hl/blob/7a35322f2884124e7aa619f791bb04068c12124c/benchmark/wave/validation-prefix.json) gives an aggregate for the same policy identifier. Only three episodes per task per split. |
+
+## Run the checks
+
+From the repository root with Python 3.10 or later and its standard library:
+
+```bash
+python3 scripts/recount.py
+python3 scripts/recount.py --offline
+```
+
+The first invocation fetches public data by commit and checks each file against the local size and SHA-256 manifest. The second uses cached bytes only. Identical files in different tasks can share one cached object. Recounting labels does not validate the simulator, test-set independence, byte accounting or the physical feasibility of the behavior.
+
+<a id="zh"></a>
+
+## 中文复算说明
+
+**这是对作者公开文件的独立统计。** 没有重新运行上游程序、仿真或真实机器人。文件路径、提交号、字节数和 SHA-256 见[复算清单](../data/checks.csv)。
+
+**表 1 说明同一初态下的变化。** Wuji Hand 按种子、位置、转角、间距、摩擦和质量配对。加入小指反馈后，489 次成功变成 505 次，16 次得到挽回，7 次两版均失败。JEPA-HL 按任务和种子配对后再检查原始初态及相机增益。500 对试验中，正常增益组两版均为 100/100，增益变化组从 187/400 提高到 400/400。两版同时改变了颜色处理和重试策略，无法区分各自贡献。新版的 5,000 行记录只含 4,000 种不同的初态向量。
+
+**表 2 核对另外四组数据的分母。** ARISE 的 26,818/27,000 来自 54 个任务各自的程序，每项 500 回合。PiPER Heuristics 的 2,500/2,500 允许读取仿真状态。2265 的 3,498/3,500 中，字母受扰和耳机插入各失败一次，作者还报告了扩大初始转角后的退步。RoboDojo HL 的开发集 65/126 已逐条复算，验证集 47/126 来自同一策略标识的汇总文件，每个任务每组仅三回合。
+
+在仓库根目录运行上面的命令即可复核。脚本只读取数据。日志自洽仍无法证明任务设计公平、测试集完全独立或结果可以迁移到真机。
