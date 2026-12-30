@@ -57,6 +57,102 @@ def paired(a, b):
     return Counter((a[i], b[i]) for i in a)
 
 
+def jepa_rounds(data):
+    """Match published trials without importing or executing a controller."""
+    def indexed(rows):
+        result = {}
+        for row in rows:
+            key = row["task"], row["seed"]
+            require(key not in result, "Duplicate task and seed")
+            scored = row["last10"] == [1] * 10 and not row["error"] and row["peak"] <= 50
+            require(row["passed"] == scored, f"Unexpected outcome flag at {key}")
+            if row["task"] == "push" and row["passed"]:
+                require(row["jump_mm"] >= 1, f"Missing push at {key}")
+            result[key] = row
+        return result
+
+    def comparisons(old, new):
+        """Return pairs, old wins, new wins, recoveries and regressions, in that order."""
+        require(old.keys() <= new.keys(), "Missing comparison cases")
+        for key, row in old.items():
+            for field in ("raw_start", "fixed", "gains", "push", "at", "force"):
+                require(row[field] == new[key][field], f"Changed {field} at {key}")
+        outcomes = Counter((row["passed"], new[k]["passed"]) for k, row in old.items())
+        return [len(old), sum(row["passed"] for row in old.values()),
+                sum(new[k]["passed"] for k in old), outcomes[False, True], outcomes[True, False]]
+
+    def read_round(name):
+        ranking = json.loads(data[f"{name}/ranking.json"])
+        logs = {}
+        for tag, record in ranking["results"].items():
+            raw = data[f"{name}/{tag}.jsonl"]
+            require(hashlib.sha256(raw).hexdigest() == record["log_sha"], f"Log mismatch in {name}")
+            logs[tag] = indexed(map(json.loads, raw.splitlines()))
+            require(Counter(t for t, _ in logs[tag]) ==
+                    {task: record["n"] for task in record["wins"]}, f"Unexpected task counts in {name}")
+            wins = Counter(task for (task, _), row in logs[tag].items() if row["passed"])
+            require(wins == Counter(record["wins"]) and sum(wins.values()) == record["total"],
+                    f"Unexpected ranking in {name}/{tag}")
+        require(ranking["sha256"] == ranking["results"][ranking["selected"]]["sha256"],
+                f"Selected program digest mismatch in {name}")
+        if name != "heldout":
+            require(all(r.keys() == logs["parent"].keys() for r in logs.values()), name)
+            def priority(tag):
+                record = ranking["results"][tag]
+                return min(record["wins"].values()), record["total"], -record["bytes"]
+            require(max(logs, key=priority) == ranking["selected"], f"Unexpected choice in {name}")
+        return ranking, logs
+
+    first, a = read_round("round1")
+    second, b = read_round("round2")
+    test, heldout = read_round("heldout")
+    require(first["selected"] == "W" and second["selected"] == "U", "Changed selection")
+    require(first["results"]["W"]["sha256"] == second["results"]["parent"]["sha256"] and
+            first["results"]["parent"]["sha256"] == test["results"]["seed"]["sha256"] and
+            second["results"]["U"]["sha256"] == test["results"]["final"]["sha256"],
+            "Program identity mismatch across rounds")
+    hard = {}
+    for filename, raw in data.items():
+        if filename.startswith("round2/U/fit/") and "-hard-" in filename:
+            log = json.loads(raw)
+            tag = filename.rsplit("/", 1)[1].split("-")[0]
+            require(tag not in hard, "Duplicate development variant")
+            require(hashlib.sha256(log["source"].encode()).hexdigest() == log["sha"],
+                    "Source digest mismatch in development record")
+            if tag in {"start", "c"}:
+                expected = first["sha256"] if tag == "start" else second["sha256"]
+                require(log["sha"] == expected, "Development policy mismatch")
+            hard[tag] = indexed(log["rows"])
+    require(all(r.keys() == hard["start"].keys() for r in hard.values()), "Unmatched hard cases")
+    base, final = heldout["seed"], heldout["final"]
+    require(not (set(a["parent"]) | set(b["parent"]) | set(hard["start"])) & set(final),
+            "Repeated development case in final log")
+    require(len(hard["start"].keys() & a["parent"].keys()) == 2, "Unexpected replay overlap")
+    shifted = {k: v for k, v in base.items() if v["gains"] != [1, 1, 1]}
+    letters = {k[1]: v for k, v in base.items() if k[0] == "jepa"}
+    pushes = {k[1]: v for k, v in base.items() if k[0] == "push"}
+    require(letters.keys() == pushes.keys(), "Unmatched letter trials")
+    for seed, row in letters.items():
+        require(all(row[f] == pushes[seed][f] for f in ("raw_start", "fixed", "gains")),
+                "Different letter layouts or camera gains")
+    paired_letters = paired({k: r["passed"] for k, r in letters.items()},
+                            {k: r["passed"] for k, r in pushes.items()})
+    return {
+        "round1_W": comparisons(a["parent"], a["W"]),
+        "difficult_development": [sum(r["passed"] for r in hard["start"].values())] +
+            [comparisons(hard["start"], hard[k])[2] for k in ("a", "b", "c")],
+        "difficult_trials_and_seeds": [len(hard["start"]), len({k[1] for k in hard["start"]})],
+        "round2_successes": {k: comparisons(b["parent"], rows)[2] for k, rows in b.items()},
+        "round2_bytes": [second["results"][k]["bytes"] for k in ("parent", "U")],
+        "test_paired": comparisons(base, final),
+        "test_shifted": comparisons(shifted, final),
+        "test_original_gain": comparisons({k: v for k, v in base.items() if k not in shifted}, final),
+        "test_rows_and_start_vectors": [len(final), len({tuple(r["raw_start"]) for r in final.values()})],
+        "paired_start_vectors": len({tuple(r["raw_start"]) for r in base.values()}),
+        "letters_both_fail_both_pass": [paired_letters[False, False], paired_letters[True, True]],
+    }
+
+
 def count(raw):
     def group(repo):
         return {p: d for (k, p), d in raw.items() if k == repo}
@@ -75,27 +171,7 @@ def count(raw):
     diffs = paired(a, b)
     result = {"wuji": [len(a), sum(a.values()), sum(b.values()), diffs[0, 1], diffs[1, 0]]}
 
-    data = group("HHFBM/jepa-hl")
-    def index(path):
-        result = {}
-        for line in data[path].splitlines():
-            row = json.loads(line)
-            key = row["task"], row["seed"]
-            require(key not in result, "Duplicate task and seed")
-            result[key] = row
-        return result
-
-    base, final = index("heldout/seed.jsonl"), index("heldout/final.jsonl")
-    require(base.keys() <= final.keys(), "Missing comparison cases")
-    for key in base:
-        for field in ("raw_start", "gains"):
-            require(base[key][field] == final[key][field], "Changed starting condition")
-    shifted = [k for k in base if base[k]["gains"] != [1, 1, 1]]
-    result["jepa_hl"] = [len(base), sum(base[k]["passed"] for k in base),
-                         sum(final[k]["passed"] for k in base), len(shifted),
-                         sum(base[k]["passed"] for k in shifted),
-                         sum(final[k]["passed"] for k in shifted), len(final),
-                         len({tuple(row["raw_start"]) for row in final.values()})]
+    result["jepa_hl"] = jepa_rounds(group("HHFBM/jepa-hl"))
 
     scores = []
     for path, block in group("YolandaXZhu/ARISE-harness").items():
@@ -153,25 +229,41 @@ def count(raw):
             samples[row["seed"]] = row["passed"]
         keys = set(trial["baseline"])
         require(len(keys) == n and all(set(t) == keys for t in trial.values()), path)
-        return keys, [n] + [sum(trial[mode].values()) for mode in modes]
+        delta = paired(trial["baseline"], trial["ramp_4"])
+        return keys, [n] + [sum(trial[mode].values()) for mode in modes], [delta[False, True], delta[True, False]]
 
-    first, a = saturation("disturbance_bank.jsonl", "limited", 64)
-    second, b = saturation("force_confirm_bank.jsonl", "limited", 64)
-    low, c = saturation("force_sweep_bank.jsonl", "limited_0.75", 32)
-    high, d = saturation("force_sweep_bank.jsonl", "limited_1.25", 32)
+    first, a, _ = saturation("disturbance_bank.jsonl", "limited", 64)
+    second, b, confirms = saturation("force_confirm_bank.jsonl", "limited", 64)
+    low, c, _ = saturation("force_sweep_bank.jsonl", "limited_0.75", 32)
+    high, d, _ = saturation("force_sweep_bank.jsonl", "limited_1.25", 32)
     require(not first & second and low == high and not (first | second) & low,
             "Unexpected trial overlap in torque-limit comparisons")
     result["pen"] = [a, b, c, d]
+    _, taps, switches = saturation("disturbance_bank.jsonl", "tap", 64)
+    result["smoothing"] = {"confirmation_flips": confirms, "tap_counts": taps, "tap_flips": switches}
     return result
 
 
 EXPECTED = {
     "wuji": [512, 489, 505, 16, 0],
-    "jepa_hl": [500, 287, 500, 400, 187, 400, 5000, 4000],
+    "jepa_hl": {
+        "round1_W": [120, 70, 118, 49, 1],
+        "difficult_development": [5, 7, 10, 10],
+        "difficult_trials_and_seeds": [10, 9],
+        "round2_successes": {"parent": 200, "R": 200, "S": 200, "T": 200, "U": 200},
+        "round2_bytes": [4913, 4856],
+        "test_paired": [500, 287, 500, 213, 0],
+        "test_shifted": [400, 187, 400, 213, 0],
+        "test_original_gain": [100, 100, 100, 0, 0],
+        "test_rows_and_start_vectors": [5000, 4000],
+        "paired_start_vectors": 400,
+        "letters_both_fail_both_pass": [69, 31],
+    },
     "arise": [54, 27000, 26818, 24],
     "piper": [2500, 2500],
     "2265": [3500, 3498, ["airpods_insertion", "jepa_perturbation"]],
     "robodojo": [42, 126, 65, 126, 47],
+    "smoothing": {"confirmation_flips": [48, 0], "tap_counts": [64, 59, 56, 60], "tap_flips": [1, 4]},
     "pen": [[64, 10, 57, 52], [64, 9, 57, 50], [32, 0, 0, 0], [32, 29, 30, 29]],
 }
 

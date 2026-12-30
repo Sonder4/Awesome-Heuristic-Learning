@@ -29,8 +29,8 @@
 
 | UTC 日期 | 原帖 | 类型 | 项目与证据 | GitHub |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137948968050975193) | 发布 | **Code to JEPA without NN** · 同一串帖子展示机器人、转笔和 Atari，注意逐任务区分实验口径。 | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950356445556751) | 材料 | **Task logs** · 关联七项任务的实现和评估记录。 | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137948968050975193) | 发布 | **Code to JEPA without NN** · 同一串帖子展示机器人、转笔和 Atari，注意逐任务区分实验口径。 | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950356445556751) | 材料 | **Task logs** · 关联七项任务的实现和评估记录。 | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
 | 2026-12-29 | [@zhao_vector](https://x.com/zhao_vector/status/2137904726234841173) | 发布 | **myjepa** · 展示自建随机化物理环境中的紧凑 RGB 操作程序。 | [HaochenZhao/myjepa](https://github.com/HaochenZhao/myjepa) |
 | 2026-12-29 | [@Evan_THU](https://x.com/Evan_THU/status/2137812814526099468) | 材料 | **code2jepa** · 附五任务挑战的 Python 单文件程序。 | [LinghaoChan/code2jepa](https://github.com/LinghaoChan/code2jepa) |
 | 2026-12-29 | [@WWWWzy3](https://x.com/WWWWzy3/status/2137816504498590143) | 发布 | **Five tasks in MuJoCo** · 四项操作和一项扰动测试的早期版本。 | [ZhiyaoWen999/intact-zero-5kb](https://github.com/ZhiyaoWen999/intact-zero-5kb) |
@@ -96,7 +96,7 @@
 
 | UTC 日期 | 原帖 | 类型 | 项目与证据 | GitHub |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950119354134598) | 展示 | **Pen spinning demo** · 单独展示综合任务集中的转笔任务。 | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950119354134598) | 展示 | **Pen spinning demo** · 单独展示综合任务集中的转笔任务。 | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
 | 2026-12-29 | [@davidxulixin](https://x.com/davidxulixin/status/2138002034632856012) | 发布 | **G1 locomotion** · 展示可响应指令变化的 G1 仿真控制器。 | [DavidLXu/g1-heuristic-learning](https://github.com/DavidLXu/g1-heuristic-learning) |
 | 2026-12-29 | [@davidxulixin](https://x.com/davidxulixin/status/2138003846274392297) | 材料 | **G1 source** · 附浏览器交互演示与 G1 控制器。 | [DavidLXu/g1-heuristic-learning](https://github.com/DavidLXu/g1-heuristic-learning) |
 | 2026-12-28 | [@CmlCodes](https://x.com/CmlCodes/status/2137641353094082644) | 结果 | **Revo3 sensitivity** · 第三方修改拇指参数的一个比特，两次短仿真的转动幅度差异很大。 | [DavidLXu/revo3-heuristic-learning](https://github.com/DavidLXu/revo3-heuristic-learning) |
@@ -179,7 +179,7 @@
 
 | UTC 日期 | 原帖 | 类型 | 项目与证据 | GitHub |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950245132615684) | 展示 | **Atari demo** · 展示在 Atari 中使用程序策略的部分。 | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950245132615684) | 展示 | **Atari demo** · 展示在 Atari 中使用程序策略的部分。 | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
 | 2026-12-27 | [@Trinkle23897](https://x.com/Trinkle23897/status/2137249854938403273) | 背景 | **Go control proposal** · 提出检查围棋先验知识影响的对照设想，未给出结果。 | [Trinkle23897/beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) |
 | 2026-05-10 | [@Trinkle23897](https://x.com/Trinkle23897/status/2053284496116703620) | 发布 | **VizDoom D3 Battle** · 用画面和公开游戏变量控制 ViZDoom，不读物体坐标。 | [Trinkle23897/learning-beyond-gradients](https://github.com/Trinkle23897/learning-beyond-gradients) |
 | 2026-05-10 | [@Trinkle23897](https://x.com/Trinkle23897/status/2053287536852910260) | 材料 | **VizDoom source** · 给出 ViZDoom D3 Battle 视觉策略文件。 | [Trinkle23897/learning-beyond-gradients](https://github.com/Trinkle23897/learning-beyond-gradients) |

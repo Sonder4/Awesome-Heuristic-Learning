@@ -127,6 +127,173 @@ def entry_url(p):
     return PREFIX + p["repo"] + "/" + p["entry_type"] + "/" + p["commit"] + "/" + quote(p["entry"])
 
 
+# Only the section between these markers is generated. The editorial text stays hand-written.
+DIRECTORY_START = "<!-- projects:start -->"
+DIRECTORY_END = "<!-- projects:end -->"
+
+# Clear names for monorepos, personal sites and especially long slugs.
+DISPLAY_NAMES = {
+    "Trinkle23897/learning-beyond-gradients": "Learning Beyond Gradients",
+    "Trinkle23897/beating-neural-nets": "Beating Neural Nets with Code",
+    "CoreSheep/lenat": "Lenat",
+    "HHFBM/jepa-hl": "JEPA-HL",
+    "gaoypeng/gaoypeng.github.io": "Five on CPU",
+    "YolandaXZhu/ARISE-harness": "ARISE Harness",
+    "google-research/x-as-policies": "X-Harness",
+    "etmcode-bit/etmcode-bit.github.io": "Embodied Turing Machines",
+    "XuyangZz/xuyangZz.github.io": "SO-101 sim-to-real",
+    "Quriosity-agent/articles": "Image classifier analysis",
+    "ImDipsy/heuristic-hands": "Heuristic Hands",
+    "tonyzhu163/robodojo-hl": "RoboDojo HL",
+    "BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit": "Berkeley Agentic Robotics Toolkit",
+    "study-overflow/Robotics-Final-HeuristicAirhockey": "Heuristic Air Hockey",
+    "namespace-ERI/AutonomousOptimizationArena-TrackA": "Autonomous Optimization Arena",
+    "yks23/How-Far-Can-Heuristic-Learning-Go": "How Far Can HL Go?",
+    "a-little-hoof/beating-neural-nets-in-generation": "Image generation with code",
+    "CoreSheep/MNIST-Under-1KB-Without-Neural-Nets": "MNIST under 1 KB",
+    "JGong-CatenaryGong/beating-schnet-without-neural-nets": "QM9 energy prediction",
+    "chchiuleroy/Bayesian-GMM-Wind-Power-Forecasting-with-Heuristic-Learning-Sequential-Bayesian-Inference": "Wind power forecasting",
+    "chchiuleroy/Random_fatigue_limit-full_baysian_inference-data_augmentation-heuristic_learning": "Fatigue limit inference",
+    "ZiAngGu1/product-to-patent-heuristic-learning": "Product-to-patent HL",
+    "API-Capital/Hello-Crystal-Heuristic-Learning-over-CrystalRL": "Hello Crystal",
+    "liuxjerry/awesome-frontier-models-as-robot-policies": "Frontier Models as Robot Policies",
+    "geneweng/heuristic": "Fraud detection",
+    "Chrisbryan17/pen-spin-robustness-evaluation": "Pen spinning robustness",
+    "UM-ARM-Lab/wisp": "WISP",
+}
+
+# The repository home pages below cover multiple projects. Add the relevant file too.
+DEEP_LINKS = {
+    "gaoypeng/gaoypeng.github.io", "XuyangZz/xuyangZz.github.io",
+    "Quriosity-agent/articles", "memovai/mimiclaw",
+}
+
+
+def unlinked_demos(posts):
+    """Reuse the leads page's definition of one public demo group."""
+    groups = defaultdict(list)
+    for row in sorted(posts, key=lambda x: int(post_id(x))):
+        if not row["repo"]:
+            key = row["topic"], row["url"].split("/")[3]
+            groups[key].append(row)
+    result = {}
+    for key, rows in groups.items():
+        first = next((p for p in rows if p["kind"] in {"demo", "test", "lead", "release"}), None)
+        if first:
+            result[key] = (first, rows)
+    return result
+
+
+def homepage_directory(cn, projects, posts):
+    """Generate direct repository links in both READMEs from the reviewed data."""
+    lang = int(cn)
+    suffix = ".zh-CN" if cn else ""
+    relation = {key: pair[lang] for key, pair in RELATIONS.items()}
+    duplicates = Counter(p["repo"].split("/")[1].casefold() for p in projects)
+    counts = Counter(p["topic"] for p in projects)
+    xcounts = Counter(p["topic"] for p in posts)
+    by_topic = defaultdict(list)
+    for p in projects:
+        by_topic[p["topic"]].append(p)
+
+    def label(p):
+        owner, slug = p["repo"].split("/")
+        if duplicates[slug.casefold()] > 1:
+            return f"{owner}/{slug}"
+        return DISPLAY_NAMES.get(p["repo"], slug)
+
+    def direct(p):
+        repo = p["repo"]
+        name = format_text(label(p))
+        result = f"[{name}]({PREFIX}{repo})"
+        if repo in DEEP_LINKS and p["entry"]:
+            text = "项目文件" if cn else "file"
+            result += f" ([{text}]({entry_url(p)}))"
+        if p["artifact"] in ("report", "plan", "protocol", "baseline"):
+            result += f" ({TYPES[p['artifact']][lang]})"
+        return result
+
+    def links(rows):
+        # Keep each line short and usable on mobile, without wide Markdown tables.
+        return " · ".join(direct(row) for row in rows)
+
+    notes = {
+        "manipulation": (
+            "JEPA here often means four letters on a table. [Compare the nine challenge entries](docs/CHALLENGE.md) before comparing scores.",
+            "这里的 JEPA 常指桌面上的四个字母。比较分数前，请先看[九份挑战提交的输入和计量差异](docs/CHALLENGE.md)。",
+        ),
+        "compact": (
+            "Ports and short programs follow the [digit challenge](https://x.com/MilesCranmer/status/2137236204248764563). Size alone tells us little about the search process.",
+            "这一组追踪[数字分类挑战](https://x.com/MilesCranmer/status/2137236204248764563)与移植。程序很小，本身不能说明智能体如何改进了它。",
+        ),
+        "limited": (
+            "Some projects have only a plan, an old workflow or a paper site. Check the release status before relying on code.",
+            "部分条目只有计划、历史记录或论文介绍页，使用前请核对发布状态。",
+        ),
+    }
+    out = [DIRECTORY_START, "", '<a id="projects"></a>', "",
+           "## 项目直达" if cn else "## Project directory", "",
+           ("点击项目名直接进入 GitHub。专题旁的数字链接到版本、说明和 X 原帖。同名项目保留作者名。"
+            if cn else "Select a project name to open its GitHub repository. The counts link to reviewed versions, notes and X posts. Names shared by multiple projects include the owner."), ""]
+    nav = [f"[{title[lang]}](#{topic})" for topic, title in TOPICS.items() if counts[topic]]
+    demos = unlinked_demos(posts)
+    if demos:
+        nav.append("[X 演示](#demos)" if cn else "[X demos](#demos)")
+    out += [" · ".join(nav), ""]
+    relation["hl"] = "HL"
+    relation["response"] = "关联实验" if cn else "Follow-ups"
+    relation["related"] = "相关项目" if cn else "Related work"
+    for topic, title in TOPICS.items():
+        group = by_topic[topic]
+        if not group:
+            continue
+        out += [f'<a id="{topic}"></a>', "", f"### {title[lang]}", ""]
+        n, m = counts[topic], xcounts[topic]
+        refs = [f"[{n}](docs/projects{suffix}.md#{topic}) " + ("份项目说明" if cn else "project notes")]
+        if m:
+            refs.append(f"[{m}](docs/posts{suffix}.md#{topic}) " + ("条 X 原帖及回复" if cn else ("X post" if m == 1 else "X posts")))
+        refs.append("[↑ 目录](#projects)" if cn else "[↑ Topics](#projects)")
+        out += [" · ".join(refs), ""]
+        if topic in notes:
+            out += [notes[topic][lang], ""]
+        show_relations = len({p["relation"] for p in group}) > 1
+        for tag in RELATIONS:
+            rows = [p for p in group if p["relation"] == tag]
+            if not rows:
+                continue
+            if show_relations:
+                out += [f"**{relation[tag]}**", ""]
+            if topic in ("compact", "indexes"):
+                rows.sort(key=lambda row: label(row).casefold())
+            for i in range(0, len(rows), 4):
+                out.append("- " + links(rows[i:i + 4]))
+            out.append("")
+
+    if demos:
+        out += ['<a id="demos"></a>', "", "### 尚未匹配仓库的 X 演示" if cn else "### Demos on X", ""]
+        out += [(f"按主题和账号汇总为 [{len(demos)} 组演示与线索](docs/leads{suffix}.md)。下方链接直达 X。目前未确认对应的作者仓库。"
+                 if cn else f"These [{len(demos)} groups](docs/leads{suffix}.md) have no confirmed author repository. Links go to the original X posts."), ""]
+        for topic in TOPICS:
+            sources = []
+            for (section, author), (p, _) in demos.items():
+                if section == topic:
+                    status = ("（线索）" if cn else " (lead)") if p["kind"] == "lead" else ""
+                    sources.append(f"[{format_text(p['project'])} · @{author}]({p['url']}){status}")
+            if sources:
+                out += [f"**{TOPICS[topic][lang]}**", ""]
+                for i in range(0, len(sources), 3):
+                    out.append("- " + " · ".join(sources[i:i + 3]))
+                out.append("")
+    return "\n".join(out + [DIRECTORY_END])
+
+
+def update_directory(text, block):
+    check(text.count(DIRECTORY_START) == text.count(DIRECTORY_END) == 1, "Invalid README directory markers")
+    prefix, _, tail = text.partition(DIRECTORY_START)
+    check(DIRECTORY_END in tail, "Reversed README directory markers")
+    return prefix + block + tail.partition(DIRECTORY_END)[2]
+
+
 def document(cn, projects, posts, papers):
     def tr(en, zh):
         return zh if cn else en
@@ -228,13 +395,7 @@ def document(cn, projects, posts, papers):
         aid = p["arxiv"]
         links = "<br>".join(map(link,papers_by_id[aid])) or "—"
         c.append(f"| [{aid}](https://arxiv.org/abs/{aid}) | {format_text(p['title'])} | {links} |")
-    leads = defaultdict(list)
-    for row in sorted(posts, key=lambda x: int(post_id(x))):
-        if not row["repo"]:
-            key = row["topic"], row["url"].split("/")[3]
-            leads[key].append(row)
-    primary = {"demo", "test", "lead", "release"}
-    leads = {k:v for k,v in leads.items() if any(p["kind"] in primary for p in v)}
+    leads = unlinked_demos(posts)
     lead_page = title("leads", tr("Demos awaiting a repository match", "待匹配仓库的演示与实验"))
     lead_page += [tr(f"Grouped by topic and author, these {len(leads)} threads and author groups point to demonstrations, tests or tentative leads. A post may include source text even if a repository was not located. Related replies appear next to it.",
                      f"按主题和账号汇总为 {len(leads)} 组，含演示、测试及尚待确认的线索。有些原帖直接给出程序片段。未匹配到仓库不代表作者没有公开代码，相关回复一并列出。"),
@@ -247,8 +408,7 @@ def document(cn, projects, posts, papers):
         lead_page += ["", "## " + TOPICS[topic][lang]]
         lead_page += table(tr(["Original", "Project", "Evidence", "Other posts"],
                               ["原帖", "项目", "已有证据", "同主题补充"]))
-        for related in rows:
-            p = next(x for x in related if x["kind"] in primary)
+        for p, related in rows:
             summary = format_text(p["summary_zh" if cn else "summary"])
             name = format_text(p["project"])
             if p["kind"] == "lead":
@@ -287,6 +447,10 @@ def check_homepages(projects, posts, papers, checks):
     for suffix in ("", ".zh-CN"):
         page = ROOT / f"README{suffix}.md"
         text = page.read_text(encoding="utf-8")
+        block = text.split(DIRECTORY_START)[1].split(DIRECTORY_END)[0]
+        direct = re.findall(r"\]\(https://github\.com/([\w.-]+/[\w.-]+)\)", block)
+        check(Counter(direct) == Counter(p["repo"] for p in projects),
+              f"Missing or duplicate direct links in {page.name}")
         for group, records in (("projects", projects), ("posts", posts), ("papers", papers), ("checks", checks)):
             check(re.search(rf"\[{len(records)} [^\]]+\]\(data/{group}\.csv\)", text),
                   f"Check {group} count in {page.name}")
@@ -304,11 +468,17 @@ def main():
     args = parser.parse_args()
     projects, posts, papers, queries, checks = (load(t) for t in ("projects","posts","papers","queries","checks"))
     validate(projects,posts,papers,queries,checks)
-    if args.check:
-        check_homepages(projects, posts, papers, checks)
     stale = []
     for cn in (False, True):
-        for name, lines in document(cn,projects,posts,papers).items():
+        path = ROOT / ("README.zh-CN.md" if cn else "README.md")
+        old = path.read_text(encoding="utf-8")
+        new = update_directory(old, homepage_directory(cn, projects, posts))
+        if new != old:
+            if args.check:
+                stale.append(path.name)
+            else:
+                path.write_text(new, encoding="utf-8")
+        for name, lines in document(cn, projects, posts, papers).items():
             f = ROOT / "docs" / name
             data = ("\n".join(lines).rstrip() + "\n").encode()
             if not f.is_file() or data != f.read_bytes():
@@ -318,6 +488,8 @@ def main():
                     f.write_bytes(data)
     if stale:
         sys.exit(f"Out of date: {stale}. Run python3 scripts/build.py")
+    if args.check:
+        check_homepages(projects, posts, papers, checks)
     print(f"{len(projects)} repos, {len(posts)} posts, {len(papers)} papers, {len(queries)} queries, {len(checks)} evidence files.")
     print(dict(Counter(p["relation"] for p in projects)))
 

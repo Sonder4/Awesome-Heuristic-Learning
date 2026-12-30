@@ -1,6 +1,6 @@
 # Recounting published trials · 公开实验复算
 
-[Home](../README.md) · [中文](#zh) · [110-file manifest](../data/checks.csv) · [Recount script](../scripts/recount.py) · [Five-task challenge](CHALLENGE.md)
+[Home](../README.md) · [中文](#zh) · [127-file manifest](../data/checks.csv) · [Recount script](../scripts/recount.py) · [How HL works](ANALYSIS.md) · [Five-task challenge](CHALLENGE.md)
 
 These are **independent counts from published files**. The upstream authors ran the experiments. This review checks the recorded outcomes, matching keys and denominators without running their programs. The seven experiments differ in their tasks, simulators and observations.
 
@@ -8,7 +8,7 @@ These are **independent counts from published files**. The upstream authors ran 
 
 ## What changed on identical starts?
 
-**Table 1.** Paired simulation records. A recovery is a failure of the first program and a success of the second on the same recorded start. A regression is the reverse.
+**Table 1.** Paired simulation records. Matched trials can share an initial layout across tasks. A recovery is a failure of the first program and a success of the second on the same recorded start. A regression is the reverse.
 
 | Program change | Matched starts | First | Second | Recoveries | Regressions |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ These are **independent counts from published files**. The upstream authors ran 
 | JEPA-HL, shifted gain | 400 | 187 | 400 | 213 | 0 |
 
 - **Wuji Hand.** Matched seed, offsets, yaw, spacing, friction and mass. Seven trials failed with both programs. The two versions differ in their use of finger feedback. This comparison concerns those starts in MuJoCo.
-- **JEPA-HL.** Joined task and seed, then checked identical raw starts and camera gains. Both programs were evaluated on only 500 common trials. The 5,000 final rows contain 4,000 distinct recorded starting vectors. The changes include both color normalization and retry behavior. Their individual effects are unresolved.
+- **JEPA-HL.** Joined task and seed, checking identical initial states, fixed targets, gains and scheduled disturbances. The 500 common trials have 400 starting vectors. See [the two selection rounds](ANALYSIS.md) for what changed. The 5,000 final rows contain 4,000 distinct recorded starting vectors. The changes include both color normalization and retry behavior. Their individual effects are unresolved.
 
 ## What does each headline count?
 
@@ -45,6 +45,8 @@ These are **independent counts from published files**. The upstream authors ran 
 
 The discovery and confirmation seed sets are disjoint. The two sensitivity rows reuse the same 32 seeds under different limits. The data support a large change at the middle limit. They cannot establish a universal benefit or real motor performance.
 
+**The same edit can lose cases.** On the 64 new drops at 1.00 N·m, smoothing recovered 48 failures and lost no previous successes. In the [separate tap condition](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/disturbance_bank.jsonl), it recovered one case and lost four, moving from 59/64 to 56/64. This small difference warrants further testing. It does not establish that smoothing generally hurts.
+
 ## Run the checks
 
 Run these commands from the repository root with Python 3.10 or later. They use only the standard library.
@@ -60,12 +62,14 @@ The first invocation fetches public data by commit and checks each file against 
 
 ## 中文复算说明
 
-**这是对作者公开文件的独立统计。** 没有重新运行上游程序、仿真或真实机器人。文件路径、提交号、字节数和 SHA-256 见[复算清单](../data/checks.csv)。
+**以下统计基于作者公开的实验文件。** 我们重新统计了数据，没有运行上游程序、仿真或真实机器人。[另见程序改写与选版过程](ANALYSIS.md#zh)。文件路径、提交号、字节数和 SHA-256 见[复算清单](../data/checks.csv)。
 
-**表 1 说明同一初态下的变化。** Wuji Hand 按种子、位置、转角、间距、摩擦和质量配对。加入小指反馈后，489 次成功变成 505 次，16 次得到挽回，7 次两版均失败。JEPA-HL 按任务和种子配对后再检查原始初态及相机增益。500 对试验中，正常增益组两版均为 100/100，增益变化组从 187/400 提高到 400/400。两版同时改变了颜色处理和重试策略，无法区分各自贡献。新版的 5,000 行记录只含 4,000 种不同的初态向量。
+**表 1 说明同一初态下的变化。** Wuji Hand 按种子、位置、转角、间距、摩擦和质量配对。加入小指反馈后，489 次成功变成 505 次，16 次得到挽回，7 次两版均失败。JEPA-HL 按任务和种子配对后再检查原始初态及相机增益。500 对试验覆盖 400 种初态向量。正常增益组两版均为 100/100，增益变化组从 187/400 提高到 400/400。两版同时改变了颜色处理和重试策略，无法区分各自贡献。新版的 5,000 行记录只含 4,000 种不同的初态向量。
 
 **表 2 核对另外四组数据的分母。** ARISE 的 26,818/27,000 来自 54 个任务各自的程序，每项 500 回合。PiPER Heuristics 的 2,500/2,500 允许读取仿真状态。2265 的 3,498/3,500 中，字母受扰和耳机插入各失败一次，作者还报告了扩大初始转角后的退步。RoboDojo HL 的开发集 65/126 已逐条复算，验证集 47/126 来自同一策略标识的汇总文件，每个任务每组仅三回合。
 
 **表 3 检查转笔动作平滑的适用范围。** 在仿真里给各执行器设置 1.00 N·m 上限，独立确认组的原版为 9/64、四帧平滑版为 57/64。降至 0.75 N·m，三种策略都为 0/32。升至 1.25 N·m 时，原版和平滑版只差一次。两档敏感性测试复用同一批 32 个种子。这些是人为设置的仿真条件，不能代替真实电机测试。
+
+**同一次改动也可能带来退步。** 在 1.00 N·m 的独立确认组中，平滑版挽回了 48 次失败，没有损失原本的成功。在另一组轻碰干扰中，它只挽回 1 次，却损失了 4 次，成绩从 59/64 变为 56/64。这个小样本差值不足以证明平滑普遍有害。
 
 在仓库根目录运行上面的命令即可复核。脚本只读取数据。日志自洽仍无法证明任务设计公平、测试集完全独立或结果可以迁移到真机。

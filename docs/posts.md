@@ -29,8 +29,8 @@ The links were checked against X’s public oEmbed service. Display and login re
 
 | UTC | Original | Role | Project and evidence | GitHub |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137948968050975193) | Release | **Code to JEPA without NN** · Seven tasks are shown across a thread. Check which trials contribute to the aggregate before comparing. | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950356445556751) | Source | **Task logs** · Links the repository and recorded evaluations for the seven-task suite. | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137948968050975193) | Release | **Code to JEPA without NN** · Seven tasks are shown across a thread. Check which trials contribute to the aggregate before comparing. | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950356445556751) | Source | **Task logs** · Links the repository and recorded evaluations for the seven-task suite. | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
 | 2026-12-29 | [@zhao_vector](https://x.com/zhao_vector/status/2137904726234841173) | Release | **myjepa** · Zhao evaluates a compact RGB policy in a custom randomized physics environment. | [HaochenZhao/myjepa](https://github.com/HaochenZhao/myjepa) |
 | 2026-12-29 | [@Evan_THU](https://x.com/Evan_THU/status/2137812814526099468) | Source | **code2jepa** · Chen links a generated Python solution to the five-task challenge. | [LinghaoChan/code2jepa](https://github.com/LinghaoChan/code2jepa) |
 | 2026-12-29 | [@WWWWzy3](https://x.com/WWWWzy3/status/2137816504498590143) | Release | **Five tasks in MuJoCo** · Earlier version of four manipulation tasks plus a disturbance scenario. | [ZhiyaoWen999/intact-zero-5kb](https://github.com/ZhiyaoWen999/intact-zero-5kb) |
@@ -96,7 +96,7 @@ The links were checked against X’s public oEmbed service. Display and login re
 
 | UTC | Original | Role | Project and evidence | GitHub |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950119354134598) | Demo | **Pen spinning demo** · A dedicated clip shows the pen-spinning portion of the broader simulated suite. | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950119354134598) | Demo | **Pen spinning demo** · A dedicated clip shows the pen-spinning portion of the broader simulated suite. | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
 | 2026-12-29 | [@davidxulixin](https://x.com/davidxulixin/status/2138002034632856012) | Release | **G1 locomotion** · Presents a simulated G1 controller that responds to changing commands. | [DavidLXu/g1-heuristic-learning](https://github.com/DavidLXu/g1-heuristic-learning) |
 | 2026-12-29 | [@davidxulixin](https://x.com/davidxulixin/status/2138003846274392297) | Source | **G1 source** · Links an interactive browser demonstration and the G1 controller. | [DavidLXu/g1-heuristic-learning](https://github.com/DavidLXu/g1-heuristic-learning) |
 | 2026-12-28 | [@CmlCodes](https://x.com/CmlCodes/status/2137641353094082644) | Results | **Revo3 sensitivity** · A third party mutates one encoded thumb weight. Two short trials show a large difference in rotation. | [DavidLXu/revo3-heuristic-learning](https://github.com/DavidLXu/revo3-heuristic-learning) |
@@ -179,7 +179,7 @@ The links were checked against X’s public oEmbed service. Display and login re
 
 | UTC | Original | Role | Project and evidence | GitHub |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950245132615684) | Demo | **Atari demo** · The final task clip extends the code-policy demonstration to Atari. | [CoreSheep/code-to-jepa-without-nn](https://github.com/CoreSheep/code-to-jepa-without-nn) |
+| 2026-12-29 | [@jiufeng0924](https://x.com/jiufeng0924/status/2137950245132615684) | Demo | **Atari demo** · The final task clip extends the code-policy demonstration to Atari. | [CoreSheep/lenat](https://github.com/CoreSheep/lenat) |
 | 2026-12-27 | [@Trinkle23897](https://x.com/Trinkle23897/status/2137249854938403273) | Context | **Go control proposal** · A suggested test for prior exposure to Go knowledge. No result is claimed. | [Trinkle23897/beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) |
 | 2026-05-10 | [@Trinkle23897](https://x.com/Trinkle23897/status/2053284496116703620) | Release | **VizDoom D3 Battle** · Weng reports visual feedback control using NumPy and OpenCV without access to object coordinates. | [Trinkle23897/learning-beyond-gradients](https://github.com/Trinkle23897/learning-beyond-gradients) |
 | 2026-05-10 | [@Trinkle23897](https://x.com/Trinkle23897/status/2053287536852910260) | Source | **VizDoom source** · Weng links the implementation of the D3 Battle vision policy. | [Trinkle23897/learning-beyond-gradients](https://github.com/Trinkle23897/learning-beyond-gradients) |
