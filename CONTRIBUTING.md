@@ -17,7 +17,7 @@
 1. Edit [projects.csv](data/projects.csv), [posts.csv](data/posts.csv) or [papers.csv](data/papers.csv) in UTF-8. Match the header. For a project, use canonical `owner/repo`, an entry path relative to the repository root, `blob` or `tree`, a full default-branch commit ID and UTC dates. Use the reviewed GitHub license ID, or leave it blank. An empty repository must be marked `plan`.
 2. For X, link the original `https://x.com/handle/status/id` and keep statuses as text to avoid losing digits. Use UTC for the date. Verify the author and post. Add a repository link only when there is a specific match. Describe a baseline, project page or third-party critique as such.
 3. See [METHOD.md](docs/METHOD.md) and [scripts/build.py](scripts/build.py) for the labels. Keep the two descriptions aligned. If you only have one language, opening an issue is fine.
-4. Regenerate the six topic documents and check for stale links and counts. Keep both home pages and the dated snapshot notes consistent. Keep historical evidence pinned when updating a reviewed project.
+4. Regenerate the ten generated documents and check for stale links and counts. Keep both home pages and the dated snapshot notes consistent. Keep historical evidence pinned when updating a reviewed project.
 
 ```bash
 python3 scripts/build.py

@@ -2,13 +2,15 @@
 
 [Home](../README.md) · [中文](projects.zh-CN.md) · [GitHub index](projects.md) · [X](posts.md) · [Papers](papers.md) · [Review method](METHOD.md)
 
-245 repositories. Each name opens the current repository. The artifact link opens the reviewed commit. Related work and plans have separate labels.
+260 repositories. Each name opens the current repository. The artifact link opens the reviewed commit. Related work and plans have separate labels.
 
 **Explicit HL** uses the label in the project or linked release. **Follow-up** responds to an essay, challenge or experiment. **Related** covers comparable methods, dependencies and controls. These labels describe provenance, not validation.
 
 License IDs are GitHub metadata. A dash means no detected ID or a nonstandard license. Inspect upstream terms before reuse.
 
-[Original work and reference environments (4)](#origins) · [Dual-arm manipulation and the five-task challenge (20)](#manipulation) · [Robot programs, simulation and real hardware (26)](#robotics) · [Dexterous hands, locomotion and control (20)](#control) · [Benchmarks, audits and failure analysis (14)](#evaluation) · [Vision, generation and graphics (15)](#vision) · [Language, audio and document processing (13)](#language) · [Games, puzzles and reasoning (21)](#games) · [Science, tabular prediction and optimization (12)](#science) · [Agent loops and development tools (21)](#tools) · [Research and applied systems (17)](#applications) · [Adjacent work on compact programs (48)](#compact) · [Other curated collections (9)](#indexes) · [Announcements and boundary cases (5)](#limited)
+[Explicit HL only](hl.md) · [Demos without a matched repository](leads.md)
+
+[Original work and reference environments (4)](#origins) · [Dual-arm manipulation and the five-task challenge (20)](#manipulation) · [Robot programs, simulation and real hardware (26)](#robotics) · [Dexterous hands, locomotion and control (20)](#control) · [Benchmarks, audits and failure analysis (15)](#evaluation) · [Vision, generation and graphics (15)](#vision) · [Language, audio and document processing (13)](#language) · [Games, puzzles and reasoning (23)](#games) · [Science, tabular prediction and optimization (12)](#science) · [Agent loops and development tools (24)](#tools) · [Research and applied systems (17)](#applications) · [Adjacent work on compact programs (54)](#compact) · [Other curated collections (10)](#indexes) · [Announcements and boundary cases (7)](#limited)
 
 <a id="origins"></a>
 
@@ -130,6 +132,7 @@ JEPA here often refers to the letters on a table. Solving a reconstructed scene 
 | [shangliy/code-as-model-bench](https://github.com/shangliy/code-as-model-bench) | Related | Compares classical machine learning with pure-code and C implementations across tasks. | [Tool · 2026-12-30](https://github.com/shangliy/code-as-model-bench/blob/617ed595781b39e8fdbbc6e2ea6988f3bea3f290/README.md)<br>MIT | — |
 | [yks23/How-Far-Can-Heuristic-Learning-Go](https://github.com/yks23/How-Far-Can-Heuristic-Learning-Go) | Explicit HL | Draft on competitive-game learning curves, program complexity and sample efficiency. | [Report · 2026-08-23](https://github.com/yks23/How-Far-Can-Heuristic-Learning-Go/blob/5490407beade66e1474361be85e3269c349f9e98/main.tex)<br>— | — |
 | [Quriosity-agent/articles](https://github.com/Quriosity-agent/articles) | Follow-up | Examines how paired changes in image classification can fix one case and break another. | [Report · 2026-12-30](https://github.com/Quriosity-agent/articles/blob/6f2062b034f5e7c07d6019329649f27c27f93653/2026-12-29/2026-12-29-heuristic-learning-code-as-model-en.md)<br>— | — |
+| [Chrisbryan17/pen-spin-robustness-evaluation](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation) | Follow-up | Paired tests of smoothing and phase feedback in the Dex5-S simulation. The effect changes with the torque limit. Noncommercial evaluation terms. | [Audit · 2026-12-30](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md)<br>— | — |
 
 <a id="vision"></a>
 
@@ -200,6 +203,8 @@ JEPA here often refers to the letters on a table. Solving a reconstructed scene 
 | [Lawnsonic/lawnsonic-poker-agent](https://github.com/Lawnsonic/lawnsonic-poker-agent) | Related | A derivative of the game bot kit with strategy notes and score checks. | [Code · 2026-10-08](https://github.com/Lawnsonic/lawnsonic-poker-agent/blob/19086214e907e1ceaac1d5119e57bf87d5eaec30/STRATEGY.md)<br>MIT | — |
 | [LolExile/arenadev_poker](https://github.com/LolExile/arenadev_poker) | Related | A game bot kit derivative with decision analysis and a development log. | [Code · 2026-06-03](https://github.com/LolExile/arenadev_poker/blob/b73b2f9630cc509b96b83f816273040b885095b9/PROGRESS.md)<br>MIT | — |
 | [travelfromfuture/poker-bot](https://github.com/travelfromfuture/poker-bot) | Related | Example strategy layered on the shared starter kit. | [Code · 2026-05-30](https://github.com/travelfromfuture/poker-bot/blob/8332dd42a001df56f8457ec6d468bce07b0e1662/poker_strategy.py)<br>MIT | — |
+| [AndyLongest/TetrisAiLab](https://github.com/AndyLongest/TetrisAiLab) | Explicit HL | A coding agent examines replays and failures to revise a falling-block policy, with a separate DQN training track. | [Code · 2026-05-26](https://github.com/AndyLongest/TetrisAiLab/blob/bd73601cbbd465d84e2ae4c4e354c53115a34c58/docs/HL_MEMORY.md)<br>— | — |
+| [rndmcnlly/xorex-fx](https://github.com/rndmcnlly/xorex-fx) | Follow-up | Design notes show how a coding agent maintains planning knowledge with traces and regression checks. | [Report · 2026-10-30](https://github.com/rndmcnlly/xorex-fx/blob/cd32b56ecc6352fbc25586b86e4486c39511ae6a/docs/design/heuristic-learning.md)<br>— | — |
 
 <a id="science"></a>
 
@@ -247,6 +252,9 @@ JEPA here often refers to the letters on a table. Solving a reconstructed scene 
 | [MessyLab/Workflow-Learning-Agent-Runtime](https://github.com/MessyLab/Workflow-Learning-Agent-Runtime) | Follow-up | Turns execution traces and feedback into reusable workflow updates. | [Tool · 2026-06-09](https://github.com/MessyLab/Workflow-Learning-Agent-Runtime/tree/b1c14d5d950386a66bb507f179fb033293479321/wla)<br>— | — |
 | [nightwhite/noesis](https://github.com/nightwhite/noesis) | Related | Programming language with a compact dialect for representing explicit rules and parameters. | [Tool · 2026-12-30](https://github.com/nightwhite/noesis/tree/7aca9204522c17fec4ca32841a48cf821a88696b/docs)<br>— | — |
 | [KE7/helix](https://github.com/KE7/helix) | Related | Evolves programs across a repository using evaluator feedback. The linked RHO study applies the search to robot policies. | [Tool · 2026-11-23](https://github.com/KE7/helix/tree/417ef2eacbe84acfe40545ad93bd5a7036ff096c/examples)<br>BSD-3-Clause | [arXiv](https://arxiv.org/abs/2606.16458) · [X1](https://x.com/matei_zaharia/status/2137367710942273663) |
+| [CUHKSZzxy/Infra-Skills](https://github.com/CUHKSZzxy/Infra-Skills) | Explicit HL | A protocol for deciding when recurring development failures should change a skill, test or reference. | [Protocol · 2026-09-20](https://github.com/CUHKSZzxy/Infra-Skills/blob/b79abffc960a2508e3f494f803b131e8b179c586/docs/heuristic-learning.md)<br>— | — |
+| [luckyxinggo/GEPASE](https://github.com/luckyxinggo/GEPASE) | Follow-up | Evolves a complete skill package and tracks its dependencies, with HL cited as one source of inspiration. | [Tool · 2026-08-27](https://github.com/luckyxinggo/GEPASE/blob/16a3285341bd8e62e3dbca903a6992dc18317763/docs/reproduction.md)<br>Apache-2.0 | — |
+| [glangzh/self-improving-agent-v](https://github.com/glangzh/self-improving-agent-v) | Follow-up | Turns corrections into regression checks and compressed rules. Credits HL for the verification layer. | [Tool · 2026-05-10](https://github.com/glangzh/self-improving-agent-v/blob/e6d4bc3367db613341364e875256dd396d9faffb/SKILL.md)<br>— | — |
 
 <a id="applications"></a>
 
@@ -328,6 +336,12 @@ This branch traces a compact digit-program challenge and its derivatives. A port
 | [byin-cwi/pico-tts-687](https://github.com/byin-cwi/pico-tts-687) | Related | A byte-constrained speech synthesizer. Its neural component makes it a useful boundary case. | [Code · 2026-12-30](https://github.com/byin-cwi/pico-tts-687/blob/6ae04aa3c80071ff9d475224eba3aeb18e3466c1/README.md)<br>MIT | — |
 | [problemindustries/lossy-memory](https://github.com/problemindustries/lossy-memory) | Related | A generative typography experiment inspired by the compressed classifier. | [Code · 2026-12-28](https://github.com/problemindustries/lossy-memory/blob/038e55f20d5e36adb09ff687dad3d2d1379e6e8a/README.md)<br>MIT | — |
 | [superabe/micro-emg2pose](https://github.com/superabe/micro-emg2pose) | Related | A compact decoder maps recorded EMG to hand poses. This is a pose estimation task, separate from control. | [Code · 2026-12-29](https://github.com/superabe/micro-emg2pose/blob/8e36b2884203e15520ab8549aadb91e2d4afad08/eval_emg2pose.py)<br>— | — |
+| [immanuelstarlinger/mnist-78-jelly](https://github.com/immanuelstarlinger/mnist-78-jelly) | Related | A Jelly entry with source and fitted bytes counted together under that language’s code page. | [Code · 2026-12-30](https://github.com/immanuelstarlinger/mnist-78-jelly/blob/e80afd6d32238be56219b6b55205ef839ebdadc4/verify.py)<br>— | — |
+| [immanuelstarlinger/mnist-548](https://github.com/immanuelstarlinger/mnist-548) | Related | A higher-capacity Jelly variant. The README separates the bytes used for weights. | [Code · 2026-12-30](https://github.com/immanuelstarlinger/mnist-548/blob/e751d1883c99f309a950f01dbb7d5a3e201fef9c/verify.py)<br>MIT | — |
+| [immanuelstarlinger/mnist-48](https://github.com/immanuelstarlinger/mnist-48) | Related | Compares corrected and newly introduced digit errors using a domain-specific interpreter. | [Audit · 2026-12-29](https://github.com/immanuelstarlinger/mnist-48/blob/4c9afd925292fd194309ad90676ca66156e6971a/README.md)<br>— | — |
+| [immanuelstarlinger/mnist-628](https://github.com/immanuelstarlinger/mnist-628) | Related | A compressed Python submission. Its reported size uses a different convention from uncompressed scripts. | [Code · 2026-12-29](https://github.com/immanuelstarlinger/mnist-628/blob/f1bb763b2f117127a7bf3e6487fb27d2f44a3ec7/verify.py)<br>MIT | — |
+| [AngadBasandrai/mnist-85](https://github.com/AngadBasandrai/mnist-85) | Related | A shorter variant of an earlier Jelly classifier, with its lineage documented. | [Code · 2026-12-29](https://github.com/AngadBasandrai/mnist-85/blob/892228325bec1946b3afeab94ad2ea3c274c2b9b/README.md)<br>— | — |
+| [Pankaj3112/mnist-79](https://github.com/Pankaj3112/mnist-79) | Related | Builds on the 80-byte challenge submission with a new fitted weight encoding. | [Code · 2026-12-30](https://github.com/Pankaj3112/mnist-79/blob/def14be2fa2b4f206be0dc15af238b1d4494a793/README.md)<br>— | — |
 
 <a id="indexes"></a>
 
@@ -344,6 +358,7 @@ This branch traces a compact digit-program challenge and its derivatives. A port
 | [paperpaper886/mnist-byte-golf-bench](https://github.com/paperpaper886/mnist-byte-golf-bench) | Index | A comparison site for short MNIST programs with different counting rules. | [List · 2026-12-29](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/README.md)<br>— | — |
 | [liuxjerry/awesome-frontier-models-as-robot-policies](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies) | Index | A broader survey of how frontier models interact with robot controls and learned policies. | [List · 2026-12-30](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies/blob/de25c256199403cf9268df8322a32614b17187a5/README.md)<br>CC0-1.0 | — |
 | [OpenDCAI/Coding2Anything](https://github.com/OpenDCAI/Coding2Anything) | Index | Source-linked survey of programs, models and environments generated through code. | [List · 2026-12-22](https://github.com/OpenDCAI/Coding2Anything/blob/591eab0780135fa56950988512ee41a6b1b173dd/catalog-evidence.md)<br>— | [arXiv](https://arxiv.org/abs/2612.11844) |
+| [acensia/awesome-physical-harness](https://github.com/acensia/awesome-physical-harness) | Index | Indexes robot policy interfaces and agent feedback mechanisms, including program-based control. | [List · 2026-12-29](https://github.com/acensia/awesome-physical-harness/blob/b03de59129d9816fef54c7ef3acb2fca137018d5/README.md)<br>— | — |
 
 <a id="limited"></a>
 
@@ -356,3 +371,5 @@ This branch traces a compact digit-program challenge and its derivatives. A port
 | [wxqdoit/Cognia](https://github.com/wxqdoit/Cognia) | Explicit HL | Describes a general heuristic-learning agent. No implementation was visible in the reviewed tree. | [Planned · 2026-12-30](https://github.com/wxqdoit/Cognia/blob/94cfc97ce5fe83e387e989675f201a1f1231e574/README.md)<br>— | — |
 | [wendinggao/proofs-without-neural-nets](https://github.com/wendinggao/proofs-without-neural-nets) | Explicit HL | A miniF2F experiment is named in the repository description. No default-branch commit was available. | Planned | — |
 | [UM-ARM-Lab/wisp](https://github.com/UM-ARM-Lab/wisp) | Related | A weight-space programming comparison from the X discussion. The edited object is a neural policy. | [Report · 2026-12-22](https://github.com/UM-ARM-Lab/wisp/blob/38f41a41ceb64e39065d046a84656897971acccd/index.html)<br>— | [X1](https://x.com/ZiqianWang55/status/2137930812150743469) |
+| [silencelamb/VibeKernel](https://github.com/silencelamb/VibeKernel) | Follow-up | Kernel development benchmark. Its comparison table marks the HL variant as planned. | [Planned · 2026-06-11](https://github.com/silencelamb/VibeKernel/blob/bcc3c2aaf5a8cf333abadcd50742de65fe8042e1/README.md)<br>— | — |
+| [zhudongming/embodex](https://github.com/zhudongming/embodex) | Follow-up | Historical example. The author states that the HL workflow was replaced in May 2026. | [Report · 2026-05-12](https://github.com/zhudongming/embodex/blob/a0eed00542f5c062e559361d8fe0c212fbe2f9b5/README.md)<br>— | — |

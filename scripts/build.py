@@ -171,6 +171,8 @@ def document(cn, projects, posts, papers):
                      "**明确提及 HL** 表示项目或关联发布使用了该名称。**关联实验** 回应原文、挑战或已有实验。**相邻方向** 包含相关方法、依赖和对照。标签只说明来源关系，无法证明实验效果。"),
               "", tr("License IDs are GitHub metadata. A dash means no detected ID or a nonstandard license. Inspect upstream terms before reuse.",
                      "许可证标识取自 GitHub 元数据，横线表示未识别或非标准许可，复用前请查看上游说明。"), ""])
+    a += [tr(f"[Explicit HL only](hl{suffix}.md) · [Demos without a matched repository](leads{suffix}.md)",
+             f"[仅看明确提及 HL 的条目](hl{suffix}.md) · [未匹配仓库的项目与演示](leads{suffix}.md)"), ""]
     a += nav(prows)
     b = title("posts", tr("X posts and replies", "X 帖子与回复"))
     b += [tr(f"{len(posts)} distinct status IDs from {len({x['url'].split('/')[3].lower() for x in posts})} accounts. The author links open the original posts. Dates use UTC. Entries are summarized, not quoted.",
@@ -179,6 +181,8 @@ def document(cn, projects, posts, papers):
              "仓库可能是基线、项目页或代码发布。横线表示未确认或不适用。一个项目可有多条帖子，标作线索的内容尚缺关键证据。"), "",
           tr("The links were checked against X’s public oEmbed service. Display and login requirements can change. One post can discuss several artifacts. The association points to the main one.",
              "已通过 X 官方公开嵌入接口核对原帖链接，后续可见性和登录要求可能变化。涉及多份材料的帖子链接到主要相关仓库。"), ""]
+    b += [tr(f"[Browse demos awaiting a repository match](leads{suffix}.md)",
+             f"[只看待匹配仓库的演示与实验](leads{suffix}.md)"), ""]
     b += nav(xrows)
     for topic in TOPICS:
         heading = [f'<a id="{topic}"></a>', "", "## " + TOPICS[topic][lang]]
@@ -224,7 +228,74 @@ def document(cn, projects, posts, papers):
         aid = p["arxiv"]
         links = "<br>".join(map(link,papers_by_id[aid])) or "—"
         c.append(f"| [{aid}](https://arxiv.org/abs/{aid}) | {format_text(p['title'])} | {links} |")
-    return {dest:a, xdest:b, f"papers{suffix}.md":c}
+    leads = defaultdict(list)
+    for row in sorted(posts, key=lambda x: int(post_id(x))):
+        if not row["repo"]:
+            key = row["topic"], row["url"].split("/")[3]
+            leads[key].append(row)
+    primary = {"demo", "test", "lead", "release"}
+    leads = {k:v for k,v in leads.items() if any(p["kind"] in primary for p in v)}
+    lead_page = title("leads", tr("Demos awaiting a repository match", "待匹配仓库的演示与实验"))
+    lead_page += [tr(f"Grouped by topic and author, these {len(leads)} threads and author groups point to demonstrations, tests or tentative leads. A post may include source text even if a repository was not located. Related replies appear next to it.",
+                     f"按主题和账号汇总为 {len(leads)} 组，含演示、测试及尚待确认的线索。有些原帖直接给出程序片段。未匹配到仓库不代表作者没有公开代码，相关回复一并列出。"),
+                  "", tr("These are a subset of the X index. They do not add to the repository or post totals. Use [the contribution guide](../CONTRIBUTING.md) to suggest a matching source.",
+                         "这些条目取自 X 索引，不计入额外仓库或帖子。发现对应的一手仓库时，欢迎[补充链接](../CONTRIBUTING.md)。")]
+    for topic in TOPICS:
+        rows = [v for k,v in leads.items() if k[0] == topic]
+        if not rows:
+            continue
+        lead_page += ["", "## " + TOPICS[topic][lang]]
+        lead_page += table(tr(["Original", "Project", "Evidence", "Other posts"],
+                              ["原帖", "项目", "已有证据", "同主题补充"]))
+        for related in rows:
+            p = next(x for x in related if x["kind"] in primary)
+            summary = format_text(p["summary_zh" if cn else "summary"])
+            name = format_text(p["project"])
+            if p["kind"] == "lead":
+                name += tr(" (unconfirmed)", "（线索）")
+            refs = " · ".join(f"[{KINDS[r['kind']][lang]}]({r['url']})" for r in related if r != p)
+            lead_page.append(f"| {post_link(p)} | {name} | {summary} | {refs or '—'} |")
+    explicit = defaultdict(list)
+    for row in projects:
+        if row["relation"] == "hl":
+            explicit[row["artifact"]].append(row)
+    core = title("hl", tr("Explicit Heuristic Learning projects", "明确以 HL 介绍的项目"))
+    n = sum(map(len, explicit.values()))
+    core += [tr(f"**{n} repositories** grouped by what is public. The name is a discovery criterion. Some projects contain a complete revision history, while others publish a policy, a protocol or a plan. The full index also includes follow-ups that use different terminology.",
+                f"**{n} 个仓库**，按实际发布的材料分类。名称只是查找依据。有的仓库提供完整的改写过程，有的只有策略、协议或计划。完整目录还包含使用其他术语的关联实验。"), ""]
+    core += [" · ".join(f"[{label[lang]} ({len(explicit[k])})](#{k})"
+                        for k, label in TYPES.items() if explicit[k]), ""]
+    for kind in TYPES:
+        if not explicit[kind]:
+            continue
+        core += [f'<a id="{kind}"></a>', "", "## " + TYPES[kind][lang]]
+        core += table(tr(["Project", "Topic", "What to inspect", "Reviewed entry"],
+                         ["项目", "领域", "看什么", "核查入口"]))
+        for p in explicit[kind]:
+            k, t = p["repo"], p["topic"]
+            en = format_text(p["description_zh" if cn else "description"])
+            ref = f"[{p['commit_date']}]({entry_url(p)})" if p["commit"] else "—"
+            core.append(f"| {link(k)} | [{TOPICS[t][lang]}]({dest}#{t}) | {en} | {ref} |")
+        core += [""]
+    return {dest:a, xdest:b, f"papers{suffix}.md":c, f"leads{suffix}.md":lead_page,
+            f"hl{suffix}.md":core}
+
+
+def check_homepages(projects, posts, papers, checks):
+    topics = {"projects": Counter(r["topic"] for r in projects),
+              "posts": Counter(r["topic"] for r in posts)}
+    for suffix in ("", ".zh-CN"):
+        page = ROOT / f"README{suffix}.md"
+        text = page.read_text(encoding="utf-8")
+        for group, records in (("projects", projects), ("posts", posts), ("papers", papers), ("checks", checks)):
+            check(re.search(rf"\[{len(records)} [^\]]+\]\(data/{group}\.csv\)", text),
+                  f"Check {group} count in {page.name}")
+        for count in Counter(r["relation"] for r in projects).values():
+            check(f"**{count}{' 个' if suffix else ''}**" in text, f"Review category totals in {page.name}")
+        for group, counter in topics.items():
+            for topic, count in counter.items():
+                check(f"[{count}](docs/{group}{suffix}.md#{topic})" in text,
+                      f"Check {topic} count in {page.name}")
 
 
 def main():
@@ -233,6 +304,8 @@ def main():
     args = parser.parse_args()
     projects, posts, papers, queries, checks = (load(t) for t in ("projects","posts","papers","queries","checks"))
     validate(projects,posts,papers,queries,checks)
+    if args.check:
+        check_homepages(projects, posts, papers, checks)
     stale = []
     for cn in (False, True):
         for name, lines in document(cn,projects,posts,papers).items():

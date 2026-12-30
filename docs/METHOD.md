@@ -21,17 +21,38 @@ Exclude bare acronym matches, classroom material about heuristic pedagogy, ordin
 
 ## Search and evidence
 
-**Snapshot from 30 December 2026 UTC.** The [GitHub query log](../data/queries.csv) records 102 repository searches and 12 code searches. The queries cover names, descriptions, READMEs, topics, source mentions, English and Chinese terms, spelling variants, challenge names, authors and forks. Broad searches use dates around the original essays and community activity. Exact terminology also has unrestricted queries.
+**Snapshot from 30 December 2026 UTC.** The [GitHub query log](../data/queries.csv) records 126 repository searches and 12 code searches. There are 137 distinct query strings across 138 runs, including a refresh of the current-day search. The queries cover names, descriptions, READMEs, topics, source mentions, English and Chinese terms, spelling variants, challenge names, authors and forks. Broad searches use dates around the original essays and community activity. Exact terminology also has unrestricted queries.
 
-- The union of returned records contained **5,405 distinct external repository names**, including 414 forks. This pool includes ambiguous matches. Names and descriptions were screened first. Across searches and link-following, **1,685 public READMEs** were retrieved for further filtering. This was not a line-by-line audit of every repository.
-- **223 of the 245** retained repository names appeared in that search union. The remaining 22 came from following links, papers, threads and project pages. One row represents one canonical repository. A paper and a linked repository can describe the same work. Identical mirrors and ordinary forks are normally skipped. Separate variants must add an implementation, analysis, data or other material.
+- The union of returned records contained **5,462 distinct external repository names**, including 414 forks. This pool includes ambiguous matches. Names and descriptions were screened first. Across searches and link-following, **1,688 public READMEs** were retrieved for further filtering. This was not a line-by-line audit of every repository.
+- **238 of the 260** retained repository names appeared in that search union. The remaining 22 came from following links, papers, threads and project pages. One row represents one canonical repository. A paper and a linked repository can describe the same work. Identical mirrors and ordinary forks are normally skipped. Separate variants must add an implementation, analysis, data or other material.
 - GitHub code queries count matching files, while repository queries count repositories. Result sets overlap. Search ranks may move during pagination, including in the broad `HL` queries. The date-bounded retries are logged. The totals column records the service response, and the distinct column records the names actually returned per query. Do not sum those columns across searches.
-- Every included GitHub repository was checked for public visibility. The reviewed entry paths were checked against commit trees in **244 repositories**. One empty repository is marked planned. Commit dates identify versions, not the age of an idea or proof of active maintenance. License IDs are advisory metadata. No detected license does not imply permission to reuse.
+- Every included GitHub repository was checked for public visibility. The reviewed entry paths were checked against commit trees in **259 repositories**. One empty repository is marked planned. Commit dates identify versions, not the age of an idea or proof of active maintenance. License IDs are advisory metadata. No detected license does not imply permission to reuse.
 - X discovery used public search indexes, public mirror pages, original threads and reply chains, author pages and project references. Search terms included `Trinkle23897`, `Heuristic Learning`, `启发式学习`, `翁家翌`, `Beating Neural Nets with Code`, `solved JEPA`, `5KB`, `MuJoCo`, `sim2real`, `pen spinning`, `CIFAR`, `Atari` and `MilesCranmer`. Every published handle and status ID was checked against [X’s public oEmbed endpoint](https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FTrinkle23897%2Fstatus%2F2136741783677829219). A mirror-only result returning 404 from X was excluded. Dates are UTC days decoded from status IDs.
-- The [X index](posts.md) includes **152 distinct status IDs from 70 accounts**. Of these, 95 link to 40 distinct GitHub repositories. The others include demonstrations, discussion, challenges and critiques without a matched or applicable repository. Four posts are tentative leads. A verified post establishes what was posted, not its performance. Replies are kept when they add a source, a test, a correction or a substantive limitation.
-- [25 arXiv records](papers.md) were checked for titles and identifiers. An arXiv record alone says nothing about peer review or code availability. See [the six published-data checks](EVIDENCE.md) for what was independently counted.
+- The [X index](posts.md) includes **153 distinct status IDs from 70 accounts**. Of these, 95 link to 40 distinct GitHub repositories. The others include demonstrations, discussion, challenges and critiques without a matched or applicable repository. Four posts are tentative leads. A verified post establishes what was posted, not its performance. Replies are kept when they add a source, a test, a correction or a substantive limitation.
+- [26 arXiv records](papers.md) were checked for titles and identifiers. An arXiv record alone says nothing about peer review or code availability. See [the seven published-data checks](EVIDENCE.md) for what was independently counted.
 
 **Coverage limits.** Private, deleted, newly indexed or unindexed work can be missing. Neither platform exposes a complete public census through these searches. Source links are preferred over copied material. No external code, videos, private conversation history, model weights or raw post texts are bundled.
+
+The [AHL Studio paper](https://arxiv.org/abs/2609.16065) is included in the literature table. Its cited repository was not publicly retrievable at the snapshot, so no implementation is counted.
+
+## Collection update checks · 专题清单更新核查
+
+For each of the ten discovery lists, we sampled an actual content addition between 1 and 30 December 2026 UTC. This is one qualifying change, not necessarily the latest commit. Star refreshes, formatting and citation-only edits do not count. Older individual experiments remain eligible. The window applies only to discovery lists.
+
+十份清单各选一条在 2026 年 12 月 1 日至 30 日间可核对的新增内容。只刷新星标、调整格式或更新署名的提交不计入。该时间窗只用于选择聚合清单，历史实验仍然收录。
+
+| Collection · 清单 | Example change · 提交 | Material · 实质内容 |
+| --- | --- | --- |
+| [LV-Robotics-Lab/awesome-heuristic-learning](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning) | [2026-12-30](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/commit/39c27f82ade6495fd5a7c76476609bdb94fb7115) | Paired hand trials and G1 control · 配对灵巧手试验与 G1 控制 |
+| [Ryanhu2001/awesome-heuristic-learning](https://github.com/Ryanhu2001/awesome-heuristic-learning) | [2026-12-26](https://github.com/Ryanhu2001/awesome-heuristic-learning/commit/9cf98b7f02a52d94a3a6b887aaafdf72a08128d0) | Benchmark protocols including EvoPolicyGym · 包含 EvoPolicyGym 的评测协议 |
+| [guozihang/awesome-heuristic-learning](https://github.com/guozihang/awesome-heuristic-learning) | [2026-12-29](https://github.com/guozihang/awesome-heuristic-learning/commit/c8ceac1db1450faac18f1436d38598e12479d019) | Community demonstrations and the second essay · 社区演示与第二篇原文 |
+| [lyra-one/awesome-heuristic-learning](https://github.com/lyra-one/awesome-heuristic-learning) | [2026-12-29](https://github.com/lyra-one/awesome-heuristic-learning/commit/c2586152f9af3bcf37bcc0aae9dafebef32bde9b) | Pen-spinning policy and extraction updates · 转笔程序与文档抽取更新 |
+| [qianjinhao/awesome-hl-experiments](https://github.com/qianjinhao/awesome-hl-experiments) | [2026-12-30](https://github.com/qianjinhao/awesome-hl-experiments/commit/d90a834bd69be62fc77233d55aece159820ee332) | Wuji Hand and Pong trial references · Wuji Hand 与 Pong 实验来源 |
+| [Tesla-SHT/awesome-solved-jepa](https://github.com/Tesla-SHT/awesome-solved-jepa) | [2026-12-30](https://github.com/Tesla-SHT/awesome-solved-jepa/commit/42314ccd39d41d4e38589be3b194e6d0ef98680e) | New manipulation implementations and resources · 新增操作实现与材料 |
+| [paperpaper886/mnist-byte-golf-bench](https://github.com/paperpaper886/mnist-byte-golf-bench) | [2026-12-29](https://github.com/paperpaper886/mnist-byte-golf-bench/commit/a3102e19e7650c58f7e3ac152a5a076ed6c72168) | New digit-program entries with byte counts · 新增短程序与字节数 |
+| [liuxjerry/awesome-frontier-models-as-robot-policies](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies) | [2026-12-30](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies/commit/de25c256199403cf9268df8322a32614b17187a5) | Humanoid whole-body operation papers · 人形全身操作等新论文 |
+| [OpenDCAI/Coding2Anything](https://github.com/OpenDCAI/Coding2Anything) | [2026-12-11](https://github.com/OpenDCAI/Coding2Anything/commit/9a5ec32e9d56a4cb2a3251d774655e67fe9a63b5) | Three new studies of executable generation · 三项可执行程序生成研究 |
+| [acensia/awesome-physical-harness](https://github.com/acensia/awesome-physical-harness) | [2026-12-29](https://github.com/acensia/awesome-physical-harness/commit/0e01106fa31aa7a408369876942c03bb9fe235a2) | Robot policy survey and review interface · 机器人策略综述和检索界面 |
 
 ## Discovery credits
 
@@ -43,8 +64,8 @@ We cross-checked public references in [LV Robotics Lab](https://github.com/LV-Ro
 
 从翁家翌的[原文定义](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/learning-beyond-gradient.md)出发，重点查四件事。任务是什么，修改了什么，反馈从哪里来，哪一轮改动留下了证据。**关系标签**描述项目与 HL 的联系，**材料标签**说明实际能看到代码、工具、分析、协议、说明、基线、清单还是计划。某个项目即使自称 HL，也可能只公开了提示词。
 
-截至 2026 年 12 月 30 日，GitHub 的 102 次仓库检索和 12 次代码检索共返回 5,405 个不同的外部仓库名，包含 414 个分支仓库。第一轮先看名称和简介，后续检索及沿链接追踪共获取 1,685 份公开 README。最终 245 个仓库中有 223 个来自查询并集，其余 22 个来自交叉追踪。未逐行审计全部仓库。244 个仓库的入口已固定到具体提交并核对路径，另有一个空仓库标注为待发布。提交日期只用于定位版本，不能仅凭最新提交就认定项目仍在维护。
+截至 2026 年 12 月 30 日，GitHub 的 126 次仓库检索和 12 次代码检索共返回 5,462 个不同的外部仓库名，包含 414 个分支仓库。第一轮先看名称和简介，后续检索及沿链接追踪共获取 1,688 份公开 README。138 次检索包含 137 个不同的检索式和一次当日复查。最终 260 个仓库中有 238 个来自查询并集，其余 22 个来自交叉追踪。未逐行审计全部仓库。259 个仓库的入口已固定到具体提交并核对路径，另有一个空仓库标注为待发布。提交日期只用于定位版本，不能仅凭最新提交就认定项目仍在维护。
 
-X 通过公开搜索、可访问镜像、作者主页、回复和仓库反向链接发现候选。最终 152 个帖号均通过 X 官方公开嵌入接口核对，来自 70 个账号。95 条关联到 40 个仓库。剩余条目有些只提供演示，有些属于提问、挑战或质疑。4 条证据较弱的内容单列为线索。一条镜像可见、官方返回 404 的记录未纳入。每条帖子按编号去重，日期为 UTC。
+X 通过公开搜索、可访问镜像、作者主页、回复和仓库反向链接发现候选。最终 153 个帖号均通过 X 官方公开嵌入接口核对，来自 70 个账号。95 条关联到 40 个仓库。剩余条目有些只提供演示，有些属于提问、挑战或质疑。4 条证据较弱的内容单列为线索。一条镜像可见、官方返回 404 的记录未纳入。每条帖子按编号去重，日期为 UTC。
 
 不收录仅有 HL 缩写、教学法、普通手写启发式或纯搜索启发函数学习的无关结果。短程序附录只用于追踪相关挑战和衍生实现。未收录到某个仓库不代表其不存在。项目名称、论文标题和作者原帖是可追踪的公开来源，性能结论仍需回到实验条件。

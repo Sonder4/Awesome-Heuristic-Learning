@@ -20,6 +20,12 @@ Weng asked whether roughly 5 KB of program code could reproduce four manipulatio
 | [@Evan_THU](https://x.com/Evan_THU/status/2137812814526099468) | [code2jepa.py](https://github.com/LinghaoChan/code2jepa/blob/fafabb14dea6f3e115ccf520ff78235f52577b4a/code2jepa.py) | Single file · 仓库仅含单文件，未附完整运行环境。 |
 | [@ZenghaoTang](https://x.com/ZenghaoTang/status/2137949095679443322) | Results post · 结果帖 | Author reports 998/1,000. No matching repository or trial log confirmed · 作者报告数值，未找到可核对的仓库或逐次日志。 |
 
+### Two cases without a confirmed author repository · 两项待核对的作者仓库
+
+[Cheng’s follow-up](https://x.com/cheng_zhenglin/status/2137875146916655169) says the program was shared. The [independent JEPA RGB comparison](https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/docs/comparison.md) reports recovering Cheng’s program and probing Tang’s decoded program. It checks whether an approach shifts with the target by 10 mm within a 2.5 mm tolerance. The probe does not score a completed grasp or full rollout. Neither entry is counted as a separate matched author repository.
+
+Cheng 在回复中说明已分享程序。第三方 JEPA RGB 项目报告恢复了 Cheng 的程序，还对 Tang 的程序做了局部测试。该测试只检查物体平移 10 毫米时接近位置是否跟随，容差 2.5 毫米。它无法验证抓取或整段任务的成功率。两项均未找到可确认的作者配套仓库。
+
 ## A fair comparison · 如何公平对照
 
 - **Inputs** — Identify task hints, RGB, depth, camera calibration, encoders, physics state and access to goals. · 明确能否读取任务提示、深度、相机标定、关节、物体状态与目标。

@@ -1,8 +1,8 @@
 # Recounting published trials · 公开实验复算
 
-[Home](../README.md) · [中文](#zh) · [107-file manifest](../data/checks.csv) · [Recount script](../scripts/recount.py) · [Five-task challenge](CHALLENGE.md)
+[Home](../README.md) · [中文](#zh) · [110-file manifest](../data/checks.csv) · [Recount script](../scripts/recount.py) · [Five-task challenge](CHALLENGE.md)
 
-These are **independent counts from published files**. The upstream authors ran the experiments. This review checks the recorded outcomes, matching keys and denominators without running their programs. The six experiments differ in their tasks, simulators and observations.
+These are **independent counts from published files**. The upstream authors ran the experiments. This review checks the recorded outcomes, matching keys and denominators without running their programs. The seven experiments differ in their tasks, simulators and observations.
 
 <a id="wuji"></a>
 
@@ -30,9 +30,24 @@ These are **independent counts from published files**. The upstream authors ran 
 | [2265](https://github.com/brian-muen/2265/blob/b1e4271737ced929d0bee74a064f362596ab4372/benchmark/results/confirm.json) | 3,498 / 3,500 | Five sets of 700. One failure in disturbed letters and one in earbud insertion. Wider object rotations were discussed [separately](https://x.com/brianmuen/status/2138197753528254863). |
 | [RoboDojo HL](https://github.com/tonyzhu163/robodojo-hl/tree/7a35322f2884124e7aa619f791bb04068c12124c/benchmark/wave) | 65 / 126 development, 47 / 126 validation | Recounted all development outcomes and checked 42 file digests. The [validation file](https://github.com/tonyzhu163/robodojo-hl/blob/7a35322f2884124e7aa619f791bb04068c12124c/benchmark/wave/validation-prefix.json) gives an aggregate for the same policy identifier. Only three episodes per task per split. |
 
+<a id="pen"></a>
+
+## When does smoothing help?
+
+**Table 3.** [Pen-spinning evaluation](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md). Successful simulated drops per controller, with identical seeds within each row. The torque cap is an artificial simulator setting. The phase-feedback controller observes the pen after release, unlike the other two.
+
+| Limit per actuator | Evaluation | Original | Four-frame smoothing | Phase feedback |
+| --- | --- | ---: | ---: | ---: |
+| 1.00 N·m | Discovery | 10/64 | 57/64 | 52/64 |
+| 1.00 N·m | Fresh confirmation | 9/64 | 57/64 | 50/64 |
+| 0.75 N·m | Sensitivity | 0/32 | 0/32 | 0/32 |
+| 1.25 N·m | Sensitivity | 29/32 | 30/32 | 29/32 |
+
+The discovery and confirmation seed sets are disjoint. The two sensitivity rows reuse the same 32 seeds under different limits. The data support a large change at the middle limit. They cannot establish a universal benefit or real motor performance.
+
 ## Run the checks
 
-From the repository root with Python 3.10 or later and its standard library:
+Run these commands from the repository root with Python 3.10 or later. They use only the standard library.
 
 ```bash
 python3 scripts/recount.py
@@ -50,5 +65,7 @@ The first invocation fetches public data by commit and checks each file against 
 **表 1 说明同一初态下的变化。** Wuji Hand 按种子、位置、转角、间距、摩擦和质量配对。加入小指反馈后，489 次成功变成 505 次，16 次得到挽回，7 次两版均失败。JEPA-HL 按任务和种子配对后再检查原始初态及相机增益。500 对试验中，正常增益组两版均为 100/100，增益变化组从 187/400 提高到 400/400。两版同时改变了颜色处理和重试策略，无法区分各自贡献。新版的 5,000 行记录只含 4,000 种不同的初态向量。
 
 **表 2 核对另外四组数据的分母。** ARISE 的 26,818/27,000 来自 54 个任务各自的程序，每项 500 回合。PiPER Heuristics 的 2,500/2,500 允许读取仿真状态。2265 的 3,498/3,500 中，字母受扰和耳机插入各失败一次，作者还报告了扩大初始转角后的退步。RoboDojo HL 的开发集 65/126 已逐条复算，验证集 47/126 来自同一策略标识的汇总文件，每个任务每组仅三回合。
+
+**表 3 检查转笔动作平滑的适用范围。** 在仿真里给各执行器设置 1.00 N·m 上限，独立确认组的原版为 9/64、四帧平滑版为 57/64。降至 0.75 N·m，三种策略都为 0/32。升至 1.25 N·m 时，原版和平滑版只差一次。两档敏感性测试复用同一批 32 个种子。这些是人为设置的仿真条件，不能代替真实电机测试。
 
 在仓库根目录运行上面的命令即可复核。脚本只读取数据。日志自洽仍无法证明任务设计公平、测试集完全独立或结果可以迁移到真机。

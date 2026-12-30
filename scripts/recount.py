@@ -1,4 +1,4 @@
-"""Recount six published datasets. No upstream code is imported or executed."""
+"""Recount seven sets of published results. Upstream code is never executed."""
 from __future__ import annotations
 
 import argparse
@@ -139,6 +139,29 @@ def count(raw):
             successes.extend(trial["success"] for trial in details.values())
     result["robodojo"] = [len(tasks), len(successes), sum(successes),
                           val["all_tasks"]["episodes"], val["all_tasks"]["successes"]]
+
+    pen = group("Chrisbryan17/pen-spin-robustness-evaluation")
+    modes = ("baseline", "ramp_4", "feedback_0.15")
+    def saturation(path, condition, n):
+        trial = {mode: {} for mode in modes}
+        for line in pen[path].splitlines():
+            row = json.loads(line)
+            if row["cond"] != condition:
+                continue
+            samples = trial[row["mode"]]
+            require(row["seed"] not in samples and isinstance(row["passed"], bool), path)
+            samples[row["seed"]] = row["passed"]
+        keys = set(trial["baseline"])
+        require(len(keys) == n and all(set(t) == keys for t in trial.values()), path)
+        return keys, [n] + [sum(trial[mode].values()) for mode in modes]
+
+    first, a = saturation("disturbance_bank.jsonl", "limited", 64)
+    second, b = saturation("force_confirm_bank.jsonl", "limited", 64)
+    low, c = saturation("force_sweep_bank.jsonl", "limited_0.75", 32)
+    high, d = saturation("force_sweep_bank.jsonl", "limited_1.25", 32)
+    require(not first & second and low == high and not (first | second) & low,
+            "Unexpected trial overlap in torque-limit comparisons")
+    result["pen"] = [a, b, c, d]
     return result
 
 
@@ -149,6 +172,7 @@ EXPECTED = {
     "piper": [2500, 2500],
     "2265": [3500, 3498, ["airpods_insertion", "jepa_perturbation"]],
     "robodojo": [42, 126, 65, 126, 47],
+    "pen": [[64, 10, 57, 52], [64, 9, 57, 50], [32, 0, 0, 0], [32, 29, 30, 29]],
 }
 
 

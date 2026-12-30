@@ -2,13 +2,15 @@
 
 [首页](../README.zh-CN.md) · [English](posts.md) · [GitHub 目录](projects.zh-CN.md) · [X](posts.zh-CN.md) · [论文](papers.zh-CN.md) · [筛选方法](METHOD.md)
 
-共 152 个不同帖号，来自 70 个账号。点击作者跳到原帖。日期按 UTC 统计，内容为编者摘要。
+共 153 个不同帖号，来自 70 个账号。点击作者跳到原帖。日期按 UTC 统计，内容为编者摘要。
 
 仓库可能是基线、项目页或代码发布。横线表示未确认或不适用。一个项目可有多条帖子，标作线索的内容尚缺关键证据。
 
 已通过 X 官方公开嵌入接口核对原帖链接，后续可见性和登录要求可能变化。涉及多份材料的帖子链接到主要相关仓库。
 
-[源头工作与参考环境 (4)](#origins) · [双臂操作与五任务挑战 (28)](#manipulation) · [机器人程序、仿真与真机 (24)](#robotics) · [灵巧手、步态与运动控制 (23)](#control) · [评测、审计与失败分析 (1)](#evaluation) · [视觉、生成与图形学 (22)](#vision) · [语言、音频与文档处理 (9)](#language) · [游戏、谜题与推理 (7)](#games) · [科学计算、表格预测与优化 (8)](#science) · [智能体迭代与开发工具 (1)](#tools) · [附录 · 短程序及其衍生实现 (23)](#compact) · [发布预告与边界案例 (2)](#limited)
+[只看待匹配仓库的演示与实验](leads.zh-CN.md)
+
+[源头工作与参考环境 (4)](#origins) · [双臂操作与五任务挑战 (29)](#manipulation) · [机器人程序、仿真与真机 (24)](#robotics) · [灵巧手、步态与运动控制 (23)](#control) · [评测、审计与失败分析 (1)](#evaluation) · [视觉、生成与图形学 (22)](#vision) · [语言、音频与文档处理 (9)](#language) · [游戏、谜题与推理 (7)](#games) · [科学计算、表格预测与优化 (8)](#science) · [智能体迭代与开发工具 (1)](#tools) · [附录 · 短程序及其衍生实现 (23)](#compact) · [发布预告与边界案例 (2)](#limited)
 
 <a id="origins"></a>
 
@@ -44,6 +46,7 @@
 | 2026-12-29 | [@lonietzzz](https://x.com/lonietzzz/status/2137836300619370619) | 发布 | **5kb-robot** · 五项任务共用一台相机，代码统计包含相机控制。 | [ziangit/5kb-robot](https://github.com/ziangit/5kb-robot) |
 | 2026-12-29 | [@lonietzzz](https://x.com/lonietzzz/status/2137836419649585368) | 材料 | **5kb-robot evaluation** · 说明如何查看策略、评估种子及结果。 | [ziangit/5kb-robot](https://github.com/ziangit/5kb-robot) |
 | 2026-12-29 | [@cheng_zhenglin](https://x.com/cheng_zhenglin/status/2137841881212150237) | 展示 | **JEPA compact policy** · 作者展示含聚类逻辑的 999 字节程序，并提到分布偏移测试。 | — |
+| 2026-12-29 | [@cheng_zhenglin](https://x.com/cheng_zhenglin/status/2137875146916655169) | 限制 | **Cheng release status** · 作者说明已分享程序，这条回复未附仓库地址或完整评估器。 | — |
 | 2026-12-29 | [@dest1re](https://x.com/dest1re/status/2137850813922070931) | 线索 | **JEPA 4287-byte demo** · 简短演示，作者在回复中说明程序体积，未公开逐项数据。 | — |
 | 2026-12-29 | [@dest1re](https://x.com/dest1re/status/2137851278718022025) | 线索 | **JEPA size clarification** · 补充程序体积，仍未说明试验条件。 | — |
 | 2026-12-29 | [@Luckystrik59211](https://x.com/Luckystrik59211/status/2137864788151808078) | 展示 | **Jiaxin Deng’s five tasks** · 作者说明使用了简化的自建 MuJoCo 场景，非官方环境和真机。 | — |

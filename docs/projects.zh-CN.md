@@ -2,13 +2,15 @@
 
 [首页](../README.zh-CN.md) · [English](projects.md) · [GitHub 目录](projects.zh-CN.md) · [X](posts.zh-CN.md) · [论文](papers.zh-CN.md) · [筛选方法](METHOD.md)
 
-共 245 个仓库。项目名指向当前仓库，材料链接固定到核对版本。相邻工作和预告有单独标签。
+共 260 个仓库。项目名指向当前仓库，材料链接固定到核对版本。相邻工作和预告有单独标签。
 
 **明确提及 HL** 表示项目或关联发布使用了该名称。**关联实验** 回应原文、挑战或已有实验。**相邻方向** 包含相关方法、依赖和对照。标签只说明来源关系，无法证明实验效果。
 
 许可证标识取自 GitHub 元数据，横线表示未识别或非标准许可，复用前请查看上游说明。
 
-[源头工作与参考环境 (4)](#origins) · [双臂操作与五任务挑战 (20)](#manipulation) · [机器人程序、仿真与真机 (26)](#robotics) · [灵巧手、步态与运动控制 (20)](#control) · [评测、审计与失败分析 (14)](#evaluation) · [视觉、生成与图形学 (15)](#vision) · [语言、音频与文档处理 (13)](#language) · [游戏、谜题与推理 (21)](#games) · [科学计算、表格预测与优化 (12)](#science) · [智能体迭代与开发工具 (21)](#tools) · [研究工具与其他应用 (17)](#applications) · [附录 · 短程序及其衍生实现 (48)](#compact) · [其他专题清单 (9)](#indexes) · [发布预告与边界案例 (5)](#limited)
+[仅看明确提及 HL 的条目](hl.zh-CN.md) · [未匹配仓库的项目与演示](leads.zh-CN.md)
+
+[源头工作与参考环境 (4)](#origins) · [双臂操作与五任务挑战 (20)](#manipulation) · [机器人程序、仿真与真机 (26)](#robotics) · [灵巧手、步态与运动控制 (20)](#control) · [评测、审计与失败分析 (15)](#evaluation) · [视觉、生成与图形学 (15)](#vision) · [语言、音频与文档处理 (13)](#language) · [游戏、谜题与推理 (23)](#games) · [科学计算、表格预测与优化 (12)](#science) · [智能体迭代与开发工具 (24)](#tools) · [研究工具与其他应用 (17)](#applications) · [附录 · 短程序及其衍生实现 (54)](#compact) · [其他专题清单 (10)](#indexes) · [发布预告与边界案例 (7)](#limited)
 
 <a id="origins"></a>
 
@@ -130,6 +132,7 @@
 | [shangliy/code-as-model-bench](https://github.com/shangliy/code-as-model-bench) | 相邻方向 | 跨任务比较经典机器学习、纯程序模型和 C 语言实现。 | [工具 · 2026-12-30](https://github.com/shangliy/code-as-model-bench/blob/617ed595781b39e8fdbbc6e2ea6988f3bea3f290/README.md)<br>MIT | — |
 | [yks23/How-Far-Can-Heuristic-Learning-Go](https://github.com/yks23/How-Far-Can-Heuristic-Learning-Go) | 明确提及 HL | 关于博弈学习曲线、程序复杂度与样本效率的论文草稿。 | [报告 · 2026-08-23](https://github.com/yks23/How-Far-Can-Heuristic-Learning-Go/blob/5490407beade66e1474361be85e3269c349f9e98/main.tex)<br>— | — |
 | [Quriosity-agent/articles](https://github.com/Quriosity-agent/articles) | 关联实验 | 通过图像分类逐例对照，分析同一修改怎样修复一批样本又破坏另一批。 | [报告 · 2026-12-30](https://github.com/Quriosity-agent/articles/blob/6f2062b034f5e7c07d6019329649f27c27f93653/2026-12-29/2026-12-29-heuristic-learning-code-as-model-en.md)<br>— | — |
+| [Chrisbryan17/pen-spin-robustness-evaluation](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation) | 关联实验 | 对照 Dex5-S 转笔仿真的平滑与相位反馈，效果随力矩限制改变。上游限定非商业评估用途。 | [分析 · 2026-12-30](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md)<br>— | — |
 
 <a id="vision"></a>
 
@@ -200,6 +203,8 @@
 | [Lawnsonic/lawnsonic-poker-agent](https://github.com/Lawnsonic/lawnsonic-poker-agent) | 相邻方向 | 对局程序工具包的衍生版本，增加策略笔记与评分检查。 | [实现 · 2026-10-08](https://github.com/Lawnsonic/lawnsonic-poker-agent/blob/19086214e907e1ceaac1d5119e57bf87d5eaec30/STRATEGY.md)<br>MIT | — |
 | [LolExile/arenadev_poker](https://github.com/LolExile/arenadev_poker) | 相邻方向 | 基于同一博弈工具包，增加决策分析和开发记录。 | [实现 · 2026-06-03](https://github.com/LolExile/arenadev_poker/blob/b73b2f9630cc509b96b83f816273040b885095b9/PROGRESS.md)<br>MIT | — |
 | [travelfromfuture/poker-bot](https://github.com/travelfromfuture/poker-bot) | 相邻方向 | 基于同一入门工具包的策略示例。 | [实现 · 2026-05-30](https://github.com/travelfromfuture/poker-bot/blob/8332dd42a001df56f8457ec6d468bce07b0e1662/poker_strategy.py)<br>MIT | — |
+| [AndyLongest/TetrisAiLab](https://github.com/AndyLongest/TetrisAiLab) | 明确提及 HL | 智能体通过回放和失败分析迭代方块游戏策略，另有 DQN 训练分支。 | [实现 · 2026-05-26](https://github.com/AndyLongest/TetrisAiLab/blob/bd73601cbbd465d84e2ae4c4e354c53115a34c58/docs/HL_MEMORY.md)<br>— | — |
+| [rndmcnlly/xorex-fx](https://github.com/rndmcnlly/xorex-fx) | 关联实验 | 设计文档说明编程智能体如何结合运行轨迹和回归检查维护规划知识。 | [报告 · 2026-10-30](https://github.com/rndmcnlly/xorex-fx/blob/cd32b56ecc6352fbc25586b86e4486c39511ae6a/docs/design/heuristic-learning.md)<br>— | — |
 
 <a id="science"></a>
 
@@ -247,6 +252,9 @@
 | [MessyLab/Workflow-Learning-Agent-Runtime](https://github.com/MessyLab/Workflow-Learning-Agent-Runtime) | 关联实验 | 从运行轨迹与反馈中提炼可复用的工作流程修改。 | [工具 · 2026-06-09](https://github.com/MessyLab/Workflow-Learning-Agent-Runtime/tree/b1c14d5d950386a66bb507f179fb033293479321/wla)<br>— | — |
 | [nightwhite/noesis](https://github.com/nightwhite/noesis) | 相邻方向 | 提供紧凑方言以描述显式规则与参数的编程语言。 | [工具 · 2026-12-30](https://github.com/nightwhite/noesis/tree/7aca9204522c17fec4ca32841a48cf821a88696b/docs)<br>— | — |
 | [KE7/helix](https://github.com/KE7/helix) | 相邻方向 | 按评估反馈演化整仓程序，关联的 RHO 研究将搜索用于机器人策略。 | [工具 · 2026-11-23](https://github.com/KE7/helix/tree/417ef2eacbe84acfe40545ad93bd5a7036ff096c/examples)<br>BSD-3-Clause | [arXiv](https://arxiv.org/abs/2606.16458) · [X1](https://x.com/matei_zaharia/status/2137367710942273663) |
+| [CUHKSZzxy/Infra-Skills](https://github.com/CUHKSZzxy/Infra-Skills) | 明确提及 HL | 用协议判断反复出现的开发问题应当怎样改变技能、测试或参考资料。 | [协议 · 2026-09-20](https://github.com/CUHKSZzxy/Infra-Skills/blob/b79abffc960a2508e3f494f803b131e8b179c586/docs/heuristic-learning.md)<br>— | — |
+| [luckyxinggo/GEPASE](https://github.com/luckyxinggo/GEPASE) | 关联实验 | 以完整技能包和依赖为迭代单位，明确将 HL 列为思路来源之一。 | [工具 · 2026-08-27](https://github.com/luckyxinggo/GEPASE/blob/16a3285341bd8e62e3dbca903a6992dc18317763/docs/reproduction.md)<br>Apache-2.0 | — |
+| [glangzh/self-improving-agent-v](https://github.com/glangzh/self-improving-agent-v) | 关联实验 | 把纠正记录转为回归检查和压缩规则，验证环节借鉴 HL。 | [工具 · 2026-05-10](https://github.com/glangzh/self-improving-agent-v/blob/e6d4bc3367db613341364e875256dd396d9faffb/SKILL.md)<br>— | — |
 
 <a id="applications"></a>
 
@@ -328,6 +336,12 @@
 | [byin-cwi/pico-tts-687](https://github.com/byin-cwi/pico-tts-687) | 相邻方向 | 受字节限制的语音合成器，含神经网络成分，作为边界案例。 | [实现 · 2026-12-30](https://github.com/byin-cwi/pico-tts-687/blob/6ae04aa3c80071ff9d475224eba3aeb18e3466c1/README.md)<br>MIT | — |
 | [problemindustries/lossy-memory](https://github.com/problemindustries/lossy-memory) | 相邻方向 | 由压缩分类器启发的生成式字体实验。 | [实现 · 2026-12-28](https://github.com/problemindustries/lossy-memory/blob/038e55f20d5e36adb09ff687dad3d2d1379e6e8a/README.md)<br>MIT | — |
 | [superabe/micro-emg2pose](https://github.com/superabe/micro-emg2pose) | 相邻方向 | 将肌电记录映射为手部姿态的紧凑解码器，任务是姿态估计。 | [实现 · 2026-12-29](https://github.com/superabe/micro-emg2pose/blob/8e36b2884203e15520ab8549aadb91e2d4afad08/eval_emg2pose.py)<br>— | — |
+| [immanuelstarlinger/mnist-78-jelly](https://github.com/immanuelstarlinger/mnist-78-jelly) | 相邻方向 | 按 Jelly 码页合计源码和拟合参数的分类器。 | [实现 · 2026-12-30](https://github.com/immanuelstarlinger/mnist-78-jelly/blob/e80afd6d32238be56219b6b55205ef839ebdadc4/verify.py)<br>— | — |
+| [immanuelstarlinger/mnist-548](https://github.com/immanuelstarlinger/mnist-548) | 相邻方向 | 容量更高的 Jelly 变体，单列权重占用字节。 | [实现 · 2026-12-30](https://github.com/immanuelstarlinger/mnist-548/blob/e751d1883c99f309a950f01dbb7d5a3e201fef9c/verify.py)<br>MIT | — |
+| [immanuelstarlinger/mnist-48](https://github.com/immanuelstarlinger/mnist-48) | 相邻方向 | 在专用解释器下区分修复的错误和新引入的错误。 | [分析 · 2026-12-29](https://github.com/immanuelstarlinger/mnist-48/blob/4c9afd925292fd194309ad90676ca66156e6971a/README.md)<br>— | — |
+| [immanuelstarlinger/mnist-628](https://github.com/immanuelstarlinger/mnist-628) | 相邻方向 | 压缩后的 Python 提交，计量方式与未压缩脚本存在差异。 | [实现 · 2026-12-29](https://github.com/immanuelstarlinger/mnist-628/blob/f1bb763b2f117127a7bf3e6487fb27d2f44a3ec7/verify.py)<br>MIT | — |
+| [AngadBasandrai/mnist-85](https://github.com/AngadBasandrai/mnist-85) | 相邻方向 | 沿用早期 Jelly 分类器并继续缩短，记录上游来源。 | [实现 · 2026-12-29](https://github.com/AngadBasandrai/mnist-85/blob/892228325bec1946b3afeab94ad2ea3c274c2b9b/README.md)<br>— | — |
+| [Pankaj3112/mnist-79](https://github.com/Pankaj3112/mnist-79) | 相邻方向 | 沿用 80 字节挑战方案，重新搜索权重编码。 | [实现 · 2026-12-30](https://github.com/Pankaj3112/mnist-79/blob/def14be2fa2b4f206be0dc15af238b1d4494a793/README.md)<br>— | — |
 
 <a id="indexes"></a>
 
@@ -344,6 +358,7 @@
 | [paperpaper886/mnist-byte-golf-bench](https://github.com/paperpaper886/mnist-byte-golf-bench) | 资料清单 | 收录不同计量规则下的短 MNIST 程序。 | [清单 · 2026-12-29](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/README.md)<br>— | — |
 | [liuxjerry/awesome-frontier-models-as-robot-policies](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies) | 资料清单 | 综览前沿模型与机器人控制、学习策略的结合。 | [清单 · 2026-12-30](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies/blob/de25c256199403cf9268df8322a32614b17187a5/README.md)<br>CC0-1.0 | — |
 | [OpenDCAI/Coding2Anything](https://github.com/OpenDCAI/Coding2Anything) | 资料清单 | 附来源的综述清单，涵盖生成程序、模型与环境的智能体。 | [清单 · 2026-12-22](https://github.com/OpenDCAI/Coding2Anything/blob/591eab0780135fa56950988512ee41a6b1b173dd/catalog-evidence.md)<br>— | [arXiv](https://arxiv.org/abs/2612.11844) |
+| [acensia/awesome-physical-harness](https://github.com/acensia/awesome-physical-harness) | 资料清单 | 汇集机器人策略接口与智能体反馈机制，涵盖程序控制。 | [清单 · 2026-12-29](https://github.com/acensia/awesome-physical-harness/blob/b03de59129d9816fef54c7ef3acb2fca137018d5/README.md)<br>— | — |
 
 <a id="limited"></a>
 
@@ -356,3 +371,5 @@
 | [wxqdoit/Cognia](https://github.com/wxqdoit/Cognia) | 明确提及 HL | 描述通用启发式学习智能体，核对时没有看到实现。 | [待发布 · 2026-12-30](https://github.com/wxqdoit/Cognia/blob/94cfc97ce5fe83e387e989675f201a1f1231e574/README.md)<br>— | — |
 | [wendinggao/proofs-without-neural-nets](https://github.com/wendinggao/proofs-without-neural-nets) | 明确提及 HL | 仓库简介提及 miniF2F 实验，核对时仍无默认分支提交。 | 待发布 | — |
 | [UM-ARM-Lab/wisp](https://github.com/UM-ARM-Lab/wisp) | 相邻方向 | X 讨论中的权重编程对照，修改对象是神经策略。 | [报告 · 2026-12-22](https://github.com/UM-ARM-Lab/wisp/blob/38f41a41ceb64e39065d046a84656897971acccd/index.html)<br>— | [X1](https://x.com/ZiqianWang55/status/2137930812150743469) |
+| [silencelamb/VibeKernel](https://github.com/silencelamb/VibeKernel) | 关联实验 | 内核开发基准，在对照表中将 HL 变体列为计划中。 | [待发布 · 2026-06-11](https://github.com/silencelamb/VibeKernel/blob/bcc3c2aaf5a8cf333abadcd50742de65fe8042e1/README.md)<br>— | — |
+| [zhudongming/embodex](https://github.com/zhudongming/embodex) | 关联实验 | 历史记录，作者说明 2026 年 5 月已替换先前的 HL 工作流。 | [报告 · 2026-05-12](https://github.com/zhudongming/embodex/blob/a0eed00542f5c062e559361d8fe0c212fbe2f9b5/README.md)<br>— | — |

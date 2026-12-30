@@ -20,6 +20,7 @@ Use the identifier to check the abstract, authors and version history. Links can
 | [2610.12369](https://arxiv.org/abs/2610.12369) | Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement | [etmcode-bit/etmcode-bit.github.io](https://github.com/etmcode-bit/etmcode-bit.github.io) |
 | [2610.12341](https://arxiv.org/abs/2610.12341) | Can AI Agents Learn Their Way to the Top? Evaluating Heuristic Learning in a Long-Running Game Agent Competition | [THU-CST-SAST/AAArena](https://github.com/THU-CST-SAST/AAArena) |
 | [2609.19906](https://arxiv.org/abs/2609.19906) | Learning and Transferring Closed-Loop Robot Software | — |
+| [2609.16065](https://arxiv.org/abs/2609.16065) | You Don't Need To Train: Agentic Heuristic Learning Studio for Executable Human Activity Recognition | — |
 | [2608.09410](https://arxiv.org/abs/2608.09410) | Skills in Weights, Memory in Code: Hybrid Learning for Memory-Dependent Robot Manipulation | — |
 | [2607.24300](https://arxiv.org/abs/2607.24300) | Self-Authored Verification Is Unreliable in Heuristic Self-Improving Agents | — |
 | [2607.11565](https://arxiv.org/abs/2607.11565) | Heuristic Learning for Active Flow Control Using Coding Agents | [DonsetPG/fluid-heuristic-learning](https://github.com/DonsetPG/fluid-heuristic-learning) |

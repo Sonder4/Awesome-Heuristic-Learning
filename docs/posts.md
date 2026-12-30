@@ -2,13 +2,15 @@
 
 [Home](../README.md) · [中文](posts.zh-CN.md) · [GitHub index](projects.md) · [X](posts.md) · [Papers](papers.md) · [Review method](METHOD.md)
 
-152 distinct status IDs from 70 accounts. The author links open the original posts. Dates use UTC. Entries are summarized, not quoted.
+153 distinct status IDs from 70 accounts. The author links open the original posts. Dates use UTC. Entries are summarized, not quoted.
 
 A repository may be a comparison, a project page or a code release. A blank association means no specific repository was confirmed or applicable. The same project can have several posts. A lead needs further evidence.
 
 The links were checked against X’s public oEmbed service. Display and login requirements can change. One post can discuss several artifacts. The association points to the main one.
 
-[Original work and reference environments (4)](#origins) · [Dual-arm manipulation and the five-task challenge (28)](#manipulation) · [Robot programs, simulation and real hardware (24)](#robotics) · [Dexterous hands, locomotion and control (23)](#control) · [Benchmarks, audits and failure analysis (1)](#evaluation) · [Vision, generation and graphics (22)](#vision) · [Language, audio and document processing (9)](#language) · [Games, puzzles and reasoning (7)](#games) · [Science, tabular prediction and optimization (8)](#science) · [Agent loops and development tools (1)](#tools) · [Adjacent work on compact programs (23)](#compact) · [Announcements and boundary cases (2)](#limited)
+[Browse demos awaiting a repository match](leads.md)
+
+[Original work and reference environments (4)](#origins) · [Dual-arm manipulation and the five-task challenge (29)](#manipulation) · [Robot programs, simulation and real hardware (24)](#robotics) · [Dexterous hands, locomotion and control (23)](#control) · [Benchmarks, audits and failure analysis (1)](#evaluation) · [Vision, generation and graphics (22)](#vision) · [Language, audio and document processing (9)](#language) · [Games, puzzles and reasoning (7)](#games) · [Science, tabular prediction and optimization (8)](#science) · [Agent loops and development tools (1)](#tools) · [Adjacent work on compact programs (23)](#compact) · [Announcements and boundary cases (2)](#limited)
 
 <a id="origins"></a>
 
@@ -44,6 +46,7 @@ The links were checked against X’s public oEmbed service. Display and login re
 | 2026-12-29 | [@lonietzzz](https://x.com/lonietzzz/status/2137836300619370619) | Release | **5kb-robot** · One camera supplies observations for five tasks with a 4,948-byte controller. | [ziangit/5kb-robot](https://github.com/ziangit/5kb-robot) |
 | 2026-12-29 | [@lonietzzz](https://x.com/lonietzzz/status/2137836419649585368) | Source | **5kb-robot evaluation** · The release includes seeds and evaluation results alongside the policy. | [ziangit/5kb-robot](https://github.com/ziangit/5kb-robot) |
 | 2026-12-29 | [@cheng_zhenglin](https://x.com/cheng_zhenglin/status/2137841881212150237) | Demo | **JEPA compact policy** · Cheng reports five simulated tasks in 999 bytes and a separate distribution-shift check. | — |
+| 2026-12-29 | [@cheng_zhenglin](https://x.com/cheng_zhenglin/status/2137875146916655169) | Caveat | **Cheng release status** · Cheng says the program was shared. This reply gives no repository URL or full evaluator. | — |
 | 2026-12-29 | [@dest1re](https://x.com/dest1re/status/2137850813922070931) | Lead | **JEPA 4287-byte demo** · A short clip is followed by a size claim. No breakdown of trials is given. | — |
 | 2026-12-29 | [@dest1re](https://x.com/dest1re/status/2137851278718022025) | Lead | **JEPA size clarification** · A short reply gives the claimed size, without test conditions. | — |
 | 2026-12-29 | [@Luckystrik59211](https://x.com/Luckystrik59211/status/2137864788151808078) | Demo | **Jiaxin Deng’s five tasks** · Reports a simplified custom MuJoCo setup and gives its limits. | — |
